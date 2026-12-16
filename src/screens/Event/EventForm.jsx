@@ -71,7 +71,7 @@ function initialOf({ mode, ev, g, preset, today, defaultProject }) {
 const joinPt = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`)
 const quoted = (s) => `“${s}”`
 
-// uma alteração: "Mudaste o valor bruto de 520 € para 450 €." · "Preencheste o título (“X”)." · "Apagaste o local (Faro)."
+// uma alteração: "Mudaste o valor bruto de 520 € para 450 €.", "Preencheste o título (“X”).", "Apagaste o local (Faro)."
 function change(label, from, to, fmt = (x) => x) {
   if (!from) return `Preencheste ${label} (${fmt(to)}).`
   if (!to) return `Apagaste ${label} (${fmt(from)}).`
@@ -116,7 +116,7 @@ function dirtyText(changes, mode) {
 }
 
 // ---------- formulário ------------------------------------------------------------------
-// Editar · Novo · Registar do Google (spec §10.7–10.8). Só grava em Guardar; nunca envia
+// Editar, Novo, Registar do Google (spec §10.7–10.8). Só grava em Guardar; nunca envia
 // paid/paid_at (os pagamentos vivem no Detalhe; no Novo viram linhas de payments).
 function EventFormBody({ mode, id, ev, g, preset, focus, onClose, onDelete }) {
   const {
@@ -216,7 +216,7 @@ function EventFormBody({ mode, id, ev, g, preset, focus, onClose, onDelete }) {
   //   Editar ou registar a partir de outro separador (ex.: Receber) fica onde estava.
   const finish = (evId, date) => {
     // fechado entretanto (Cancelar a meio da gravação): não fecha nem leva a Agenda — outra folha
-    // aberta depois fica onde está (o toast "Evento guardado · Ver" diz que ficou gravado)
+    // aberta depois fica onde está (o toast "Evento guardado, Ver" diz que ficou gravado)
     if (!alive.current) return
     const r = getRoute()
     const inAgenda = r.tab === 'agenda'
@@ -392,8 +392,8 @@ function EventFormBody({ mode, id, ev, g, preset, focus, onClose, onDelete }) {
   }
 
   const saveLabel = mode === 'edit' ? 'Guardar alterações'
-    : f.pay === 'deposit' && deposit > 0 ? `Guardar · sinal ${money(deposit)}`
-    : f.pay === 'full' && value > 0 ? `Guardar · recebido ${money(value)}`
+    : f.pay === 'deposit' && deposit > 0 ? `Guardar com sinal de ${money(deposit)}`
+    : f.pay === 'full' && value > 0 ? `Guardar com ${money(value)} recebidos`
     : 'Guardar evento'
 
   const focusRef = mode === 'google' ? refs.gross : mode === 'new' ? refs.title : focus === 'notas' ? refs.notes : undefined
@@ -522,10 +522,10 @@ function PaymentNote({ ev, got, value, zero, legacy, payments }) {
   if (legacy) head = 'Pagamento: marcado como recebido, sem pagamentos registados.'
   else if (zero && got <= EPS) head = 'Pagamento: evento de 0 € — nada a receber.'
   else if (got <= EPS && !(value > EPS)) head = 'Pagamento: ainda sem valor — escreve-o quando souberes.'
-  else if (got <= EPS) head = `Pagamento: nada recebido · falta ${money(miss)}.`
+  else if (got <= EPS) head = `Pagamento: nada recebido, falta ${money(miss)}.`
   else if (value < got - EPS) head = `Pagamento: já recebeste ${money(got)}, mais do que o valor novo (${money(value)}).`
   else if (miss <= EPS) head = `Pagamento: tudo recebido (${money(got)}).`
-  else head = `Pagamento: ${payments === 1 ? `sinal de ${money(got)} recebido` : `${money(got)} recebidos`} · falta ${money(miss)}.`
+  else head = `Pagamento: ${payments === 1 ? `sinal de ${money(got)} recebido` : `${money(got)} recebidos`}, falta ${money(miss)}.`
   const lower = !legacy && got > EPS ? ` Se baixares o valor para menos de ${money(got)}, pedimos confirmação.` : ''
   return (
     <Callout tone="neutral">

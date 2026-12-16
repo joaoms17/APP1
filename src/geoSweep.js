@@ -1,8 +1,8 @@
 import { coordsFromText, geoNet, geocode, hasCoords, knownPlaceInTitle, knownPlacesOf, placeFromTitle } from './geo.js'
 
 // Varrimento dos locais (corre sozinho depois de a app abrir, uma vez por sessão):
-//   · com local mas sem coordenadas → procura o local;
-//   · sem local → tira a localidade do título ("Ovar 90" → Ovar) e grava local + coordenadas.
+//   - com local mas sem coordenadas → procura o local;
+//   - sem local → tira a localidade do título ("Ovar 90" → Ovar) e grava local + coordenadas.
 // Um pedido de cada vez, com pausa (o serviço do mapa é gratuito: sem rajadas). O que não se encontrou
 // fica guardado neste aparelho para não voltar a ser procurado em cada arranque.
 const K_MISS = 'duet.geoMiss2' // 2: com bares/hotéis no título — volta a tentar o que antes falhou

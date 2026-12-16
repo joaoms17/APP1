@@ -55,18 +55,18 @@
   --z-sticky: 2; --z-nav: 20; --z-sheet: 30; --z-toast: 40; --z-print: 50;
 
   /* ---- cor · claro ----------------------------------------------------- */
-  --page: #f8f3f0;             /* papel quente */
+  --page: #f5f3f6;             /* quase branco, com um toque malva (nunca creme) */
   --surface: #ffffff;          /* cartões brancos com sombra suave */
-  --surface-sunken: #f1eae8;
-  --seg-track: #ece4e2;        /* trilho do segmentado (iOS) */
+  --surface-sunken: #eeebef;
+  --seg-track: #e9e5ea;        /* trilho do segmentado (iOS) */
   --seg-on: #ffffff;           /* polegar do segmentado */   /* trilhos (segmented, progresso), pills inativas, fundos de ícone */
-  --sheet-bg: #f8f3f0;
+  --sheet-bg: #f5f3f6;
   --field-bg: #ffffff;
   --ink: #2e222a;              /* beringela */
   --ink-2: #53464e;
   --muted: #6b5f66;
-  --rule: #eee7e5;             /* separadores de lista e filetes (decorativo) */
-  --line: #e6dddb;             /* contorno de cartões e chips (decorativo) */
+  --rule: #ebe7ec;             /* separadores de lista e filetes (decorativo) */
+  --line: #e2dde3;             /* contorno de cartões e chips (decorativo) */
   --field-border: #92858d;     /* ≥ 3:1 sobre surface/page — WCAG 1.4.11 */
 
   --accent: #845c82;           /* PREENCHIMENTO malva: primário, seleção, pill/segmented ativos, "+" */
@@ -115,7 +115,7 @@
   --tabbar-bg: color-mix(in srgb, var(--surface) 94%, transparent);
 
   /* gráficos: 1 = Penteados / ano atual (pau-rosa), 2 = Música / ano anterior (violeta empoeirado) */
-  --chart-1: #c06f8f; --chart-2: #644c8a; --chart-grid: #eee8e7; --chart-avg: #756b71;
+  --chart-1: #c06f8f; --chart-2: #644c8a; --chart-grid: #ebe7ec; --chart-avg: #756b71;
 }
 
 @media (prefers-color-scheme: dark) {

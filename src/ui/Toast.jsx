@@ -7,7 +7,7 @@ import { humanError, isSetupError } from '../errors.js'
 import './hooks.js'
 import './components.css'
 
-// Toast único (spec §9.13). 10 s com Anular · 6 s com "Ver" · 4 s informativo;
+// Toast único (spec §9.13). 10 s com Anular, 6 s com "Ver", 4 s informativo;
 // pausa com toque, foco ou rato por cima. Um toast novo confirma (commit) a operação pendente
 // do anterior. Com uma folha aberta, o toast vai para dentro dela (senão ficava inerte).
 // O anúncio aos leitores de ecrã vai por um contentor role="status" que já existe antes de o

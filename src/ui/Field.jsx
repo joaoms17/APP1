@@ -78,7 +78,7 @@ export const TextInput = forwardRef(function TextInput({
   )
 })
 
-// '269,50' → 269.5 · '1.234,5' → 1234.5 · '' → null · 'abc' → NaN
+// '269,50' → 269.5, '1.234,5' → 1234.5, '' → null, 'abc' → NaN
 export function parseMoney(s) {
   if (typeof s === 'number') return Number.isFinite(s) ? s : NaN
   let t = String(s ?? '').replace(/[\s€]/g, '')
@@ -89,7 +89,7 @@ export function parseMoney(s) {
   return Number(t)
 }
 
-// 269.5 → '269,50' · 520 → '520' (formato do campo, sem separador de milhares)
+// 269.5 → '269,50', 520 → '520' (formato do campo, sem separador de milhares)
 export const moneyInputValue = (n) => {
   if (n == null || !Number.isFinite(n)) return ''
   const r = Math.round(n * 100) / 100

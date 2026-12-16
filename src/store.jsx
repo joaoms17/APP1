@@ -945,7 +945,7 @@ export function StoreProvider({ children }) {
     const got = liveGot(cur, pbeNow)
     const miss = liveMissing(cur, pbeNow)
     const text = amt >= miss - EPS
-      ? <><b>{money(amt)} registados</b> · {cur.title}</>
+      ? <><b>{money(amt)} registados</b>, {cur.title}</>
       : got > EPS ? <>Pagamento de <b>{money(amt)}</b> registado</> : <>Sinal de <b>{money(amt)}</b> registado</>
     const ghost = { id: `a-gravar-${++ghostSeq}`, event_id: cur.id, amount: amt, paid_at: date || live.current.today, created_at: nowIso(), pending: true }
     putGhost(ghost)
@@ -1045,7 +1045,7 @@ export function StoreProvider({ children }) {
     putAttachmentsLocal(...rows)
     return { rows, failed }
   }
-  // "Despesa guardada, mas um anexo não foi enviado." (+ porquê, quando se sabe) · detalhe para o João
+  // "Despesa guardada, mas um anexo não foi enviado." (+ porquê, quando se sabe), detalhe para o João
   const failedNotice = (what, failed) => {
     if (!failed.length) return null
     const h = humanError(failed[0].error)
@@ -1056,7 +1056,7 @@ export function StoreProvider({ children }) {
   }
 
   // evento novo: nunca envia paid/paid_at; o pagamento vira linhas de payments
-  // payment: { kind: 'none'|'deposit'|'full', amount, date } → id; toast "Evento guardado · Ver".
+  // payment: { kind: 'none'|'deposit'|'full', amount, date } → id; toast "Evento guardado, Ver".
   // Com o INSERT feito devolve sempre o id (uma falha a seguir nunca leva a inserir de novo).
   const createEvent = async (fields, { payment, files } = {}) => {
     const { id: _id, paid: _p, paid_at: _pa, ...rest } = fields || {}
@@ -1092,7 +1092,7 @@ export function StoreProvider({ children }) {
     return id
   }
 
-  // despesa nova (+ ficheiros) → id; toast "Despesa guardada · Ver"
+  // despesa nova (+ ficheiros) → id; toast "Despesa guardada, Ver"
   const createExpense = async (fields, { files } = {}) => {
     const { id: _id, ...rest } = fields || {}
     const clean = cleanExpense(rest)

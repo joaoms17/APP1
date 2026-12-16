@@ -64,13 +64,13 @@ export function humanError(ex, { count } = {}) {
   } else text = 'Não foi possível guardar. Tenta de novo.'
 
   const table = (msg.match(/relation "(?:public\.)?([a-z_]+)" does not exist/) || msg.match(/table '?(?:public\.)?([a-z_]+)'?/) || [])[1]
-  // coluna em falta (42703 / PGRST204): "column events.start_time does not exist" · "'logo_path' column of 'projects'"
+  // coluna em falta (42703 / PGRST204): "column events.start_time does not exist", "'logo_path' column of 'projects'"
   const column = (msg.match(/column "?(?:[a-z_]+\.)?([a-z_]+)"? (?:of relation "[a-z_]+" )?does not exist/) || msg.match(/'([a-z_]+)' column/) || [])[1]
   const sql = column && COLUMN_SQL[column] ? ` — falta correr supabase/${COLUMN_SQL[column]}`
     : !column && table && SQL_OF[table] ? ` — falta correr supabase/${SQL_OF[table]}`
     : isMissingBucket(ex) ? ' — falta o bucket "anexos" no Storage (supabase/attachments.sql)'
     : code === '42P01' || code === 'PGRST205' ? ' — falta correr o SQL em supabase/'
     : code === '42703' || code === 'PGRST204' ? ' — falta uma coluna: corre os .sql de supabase/' : ''
-  const detail = [code, msg].filter(Boolean).join(' · ') + sql
+  const detail = [code, msg].filter(Boolean).join(', ') + sql
   return { text, detail }
 }

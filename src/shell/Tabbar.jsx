@@ -2,8 +2,8 @@ import { Icon } from '../ui'
 import { openNew, tabHref } from '../router.js'
 import { NAV, NEW_LABEL, goTab } from './nav.js'
 
-// Tabbar do telemóvel (spec §3.1): Agenda · Receber · [Novo] · Despesas · Painel
-// (sem Despesas enquanto FEATURES.expenses estiver desligado: Agenda · Receber · [Novo] · Painel).
+// Tabbar do telemóvel (spec §3.1): Agenda, Receber, [Novo], Despesas, Painel
+// (sem Despesas enquanto FEATURES.expenses estiver desligado: Agenda, Receber, [Novo], Painel).
 // Receber mostra um ponto quando há novidades desde a última visita.
 function Tab({ item, active, news }) {
   return (

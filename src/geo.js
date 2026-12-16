@@ -9,7 +9,7 @@ export const geoNet = { failed: false }
 
 const uniq = (xs) => xs.filter((x, i) => x && xs.indexOf(x) === i)
 
-// "Hotel Vila Joya, Albufeira" · "Rua de Santo António 12, Faro" · "Almancil, Loulé"
+// "Hotel Vila Joya, Albufeira", "Rua de Santo António 12, Faro", "Almancil, Loulé"
 export function placeLabel(p = {}) {
   const street = p.street ? [p.street, p.housenumber].filter(Boolean).join(' ') : null
   const place = p.city || p.town || p.village || p.district || p.county
@@ -54,7 +54,7 @@ export async function geocode(q, { timeout = 4000 } = {}) {
   }
 }
 
-// link do Google Maps ou coordenadas escritas: "…/@37.0911,-8.2449,15z" · "?q=37.09,-8.24" · "37.09, -8.24"
+// link do Google Maps ou coordenadas escritas: "…/@37.0911,-8.2449,15z", "?q=37.09,-8.24", "37.09, -8.24"
 export function coordsFromText(s) {
   const m = String(s || '').match(/(?:@|[?&](?:q|query|ll)=|^\s*)(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)
   if (!m) return null

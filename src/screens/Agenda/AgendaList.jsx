@@ -65,7 +65,7 @@ export function useProgressive(total, step, resetKey) {
 const WORDS = ['Nenhum', 'Um', 'Dois', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez']
 const nEvents = (n) => `${WORDS[n] || n} ${n === 1 ? 'evento' : 'eventos'}`
 
-// "↑ Anteriores · 6 em atraso em setembro" → Procurar com "Anteriores"
+// "↑ Anteriores, 6 em atraso em setembro" → Procurar com "Anteriores"
 export function PrevLink() {
   const { today, receivables } = useStore()
   const ym = today.slice(0, 7)
@@ -77,14 +77,14 @@ export function PrevLink() {
       {/* um só item de texto (parte como texto corrido com texto grande, sem "·" sozinho numa linha) */}
       <span className="ag-prev-t">
         {late > 0
-          ? <><span className="nw">Anteriores ·</span> <span className="late">{late} em atraso em {MONTHS_LONG[Number(ym.slice(5, 7)) - 1]}</span></>
+          ? <><span className="nw">Anteriores:</span> <span className="late">{late} em atraso em {MONTHS_LONG[Number(ym.slice(5, 7)) - 1]}</span></>
           : 'Anteriores'}
       </span>
     </a>
   )
 }
 
-// cartão do mês (coluna lateral no computador): Faturado · Recebido · Falta + progresso
+// cartão do mês (coluna lateral no computador): Faturado, Recebido, Falta + progresso
 function MonthCard() {
   const { today, events, summary } = useStore()
   const ym = today.slice(0, 7)
@@ -93,7 +93,7 @@ function MonthCard() {
   if (!s.count) return null
   return (
     <Card pad className="ag-month-card">
-      <div className="section-title">{monthName(ym)} · {s.count} {s.count === 1 ? 'evento' : 'eventos'}</div>
+      <div className="section-title">{monthName(ym)}, {s.count} {s.count === 1 ? 'evento' : 'eventos'}</div>
       <div className="ag-mc-grid">
         <Kpi label="Faturado" value={money(s.total, 'never')} />
         <Kpi label="Recebido" value={money(s.got, 'never')} />
@@ -105,7 +105,7 @@ function MonthCard() {
 }
 
 // ---------- Agenda › Lista (ecrã de arranque, spec §10.3) ----------
-// Hoje (cartões + lede) · A tratar · Amanhã · Esta semana (até domingo) · meses, carregados por partes.
+// Hoje (cartões + lede), A tratar, Amanhã, Esta semana (até domingo), meses, carregados por partes.
 // flash = { id, date }: evento acabado de criar/editar — a lista vai até ele e a linha pisca.
 export default function AgendaList({ flash = null, news = null }) {
   const { today, eventsAsc, googleMatch, missing, eventState } = useStore()
@@ -180,8 +180,8 @@ export default function AgendaList({ flash = null, news = null }) {
         {todayEvs.length > 0 ? (
           <>
             <p className="ag-lede">
-              {nEvents(todayEvs.length)} · {todayMissing > 0.005
-                ? <><b>{money(todayMissing)}</b> ainda por receber{todayNoValue ? ` · ${todayNoValue} sem valor` : ''}.</>
+              {nEvents(todayEvs.length)}, {todayMissing > 0.005
+                ? <><b>{money(todayMissing)}</b> ainda por receber{todayNoValue ? `, ${todayNoValue} sem valor` : ''}.</>
                 : todayNoValue ? `${todayNoValue} sem valor.`
                 : todayEvs.every((e) => eventState(e) === 'zero') ? 'nada a receber.' : 'tudo recebido.'}
             </p>

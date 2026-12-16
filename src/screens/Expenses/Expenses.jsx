@@ -102,7 +102,7 @@ export default function Expenses() {
   const clearAll = () => setParams({ q: searching ? '' : null, cat: null })
 
   const label = filtered
-    ? `${[cat, term ? `“${q.trim()}”` : null].filter(Boolean).join(' · ')} em ${shown}`
+    ? `${[cat, term ? `“${q.trim()}”` : null].filter(Boolean).join(', ')} em ${shown}`
     : `Total de ${year}`
 
   const head = searching ? (
@@ -113,7 +113,7 @@ export default function Expenses() {
       <Button variant="quiet" onClick={exitSearch}>Cancelar</Button>
     </div>
   ) : (
-    <TopBar kicker="Custos do trabalho" title="Despesas" actions={
+    <TopBar title="Despesas" actions={
       <>
         <IconButton icon="camera" label="Nova despesa com foto do talão" onClick={takePhoto} />
         <IconButton icon="search" label="Procurar despesas" onClick={() => setParams({ q: '' })} />

@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Button, Callout, IconButton, Segmented, SyncBanner, TopBar, useLocalPref, useMediaQuery } from '../../ui'
 import { useStore } from '../../store.jsx'
 import { navigate, setParams, useRoute } from '../../router.js'
-import { fmtKicker } from '../../format.js'
 import AgendaList, { PrevLink } from './AgendaList.jsx'
 import SearchMode from './SearchMode.jsx'
 import MonthView from './MonthView.jsx'
 import './Agenda.css'
 
-// Agenda (pacote E1) — Lista (arranque, com Hoje e A tratar) · Procurar (modo da Lista) · Mês.
+// Agenda (pacote E1) — Lista (arranque, com Hoje e A tratar), Procurar (modo da Lista), Mês.
 //   #/agenda[/lista]                                  → Lista (ou a última vista usada)
 //   #/agenda/lista?q=…&quando=…&estado=…&p=…         → Procurar
 //   #/agenda/mes/<ymd>                                → Mês com o dia selecionado
@@ -144,9 +143,9 @@ export default function Agenda() {
 
   return (
     <div className="ag-screen">
-      <TopBar kicker={fmtKicker(today)} title="Agenda"
+      <TopBar title="Agenda"
         actions={<IconButton icon="search" label="Procurar e filtrar eventos" onClick={openSearch} />} />
-      {/* telemóvel: Lista|Mês · aviso do Google · "↑ Anteriores" (spec §10.3);
+      {/* telemóvel: Lista|Mês, aviso do Google, "↑ Anteriores" (spec §10.3);
           computador: Lista|Mês e "↑ Anteriores" na mesma linha, aviso por baixo */}
       <div className="ag-top">
         <Segmented label="Vista da agenda" className="ag-view-switch" value={view} onChange={setView} options={VIEWS} />

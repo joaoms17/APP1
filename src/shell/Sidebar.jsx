@@ -13,7 +13,7 @@ function GoogleState() {
     return (
       <button type="button" className="sync warn" onClick={() => store.refreshGcal()} disabled={status.refreshing}>
         <i aria-hidden="true" />
-        {status.refreshing ? 'A atualizar o Google…' : 'O Google não atualizou · Tentar de novo'}
+        {status.refreshing ? 'A atualizar o Google…' : 'O Google não atualizou. Tentar de novo'}
       </button>
     )
   }

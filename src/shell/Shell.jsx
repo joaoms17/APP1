@@ -47,7 +47,7 @@ const LOADING = {
   definicoes: 'A carregar as definições',
 }
 
-// scroll guardado por vista: Agenda (lista · procurar · mês), Receber (atraso · google)
+// scroll guardado por vista: Agenda (lista, procurar, mês), Receber (atraso, google)
 function scrollKey(route) {
   const { tab, path, params } = route
   if (tab === 'agenda') return `agenda/${'q' in params ? 'procurar' : path[1] || 'lista'}`
@@ -61,7 +61,6 @@ function ScreenSkeleton({ label }) {
     <div className="sh-skeleton" aria-busy="true">
       <div className="topbar" aria-hidden="true">
         <div>
-          <span className="sh-sk kicker" />
           <span className="sh-sk title" />
         </div>
       </div>
@@ -77,12 +76,12 @@ function ScreenError({ error, retry }) {
   )
 }
 
-// erro fatal ao carregar os dados (spec §10.2 · 4)
+// erro fatal ao carregar os dados (spec §10.2, 4)
 function FatalError({ info, onRetry }) {
   const setup = info?.text === 'Esta funcionalidade ainda não está configurada.'
   return (
     <div className="sh-fatal">
-      <header className="topbar"><div><div className="kicker">Gestão Financeira</div><h1>Algo correu mal</h1></div></header>
+      <header className="topbar"><div><h1>Algo correu mal</h1></div></header>
       <ErrorPanel title="Não foi possível carregar os teus dados."
         text={setup ? 'A base de dados ainda não está pronta. Mostra os detalhes ao João.' : 'Verifica a ligação e tenta de novo.'}
         detail={info?.detail} onRetry={onRetry} />
@@ -106,7 +105,7 @@ function TabScreens({ tab }) {
   ))
 }
 
-// Shell (spec §3.1–3.2, plano §F.6): sidebar ≥ 1024 px · separadores · Definições · tabbar · folhas.
+// Shell (spec §3.1–3.2, plano §F.6): sidebar ≥ 1024 px, separadores, Definições, tabbar, folhas.
 // booting = sessão ainda por saber: só a moldura com esqueletos (sem store).
 export default function Shell({ booting = false }) {
   const route = useRoute()
@@ -122,7 +121,7 @@ export default function Shell({ booting = false }) {
   useEffect(() => (booting ? undefined : enableShortcuts()), [booting])
 
   // título da janela por ecrã (também é o que os leitores de ecrã anunciam)
-  useEffect(() => { document.title = `${TAB_LABELS[tab] || 'Agenda'} · Gestão Financeira` }, [tab])
+  useEffect(() => { document.title = `${TAB_LABELS[tab] || 'Agenda'} – Gestão Financeira` }, [tab])
 
   // abrir Receber apaga o ponto de novidades (e sair também conta como visto)
   const markSeen = store?.markReceberSeen

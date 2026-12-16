@@ -1,9 +1,9 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
 import { useFieldGroup } from './Field.jsx'
 
 // Controlo segmentado. role="radiogroup" (escolha) ou "tablist" (vista).
-// options: [{ value, label, icon, count, countTone: 'alert', disabled }] · onChange(value)
+// options: [{ value, label, icon, count, countTone: 'alert', disabled }], onChange(value)
 // Setas ←/→ (e Home/End) mudam a opção, como num grupo de rádio.
 export default function Segmented({ label, role = 'radiogroup', value, onChange, options = [], className = '' }) {
   const field = useFieldGroup()
@@ -11,6 +11,21 @@ export default function Segmented({ label, role = 'radiogroup', value, onChange,
   const isTab = role === 'tablist'
   const enabled = options.filter((o) => !o.disabled)
   const hasValue = options.some((o) => o.value === value)
+
+  // indicador que desliza até à opção escolhida; até ser medido, a própria opção mostra o fundo
+  const [thumb, setThumb] = useState(null)
+  useLayoutEffect(() => {
+    const box = ref.current
+    if (!box) return
+    const measure = () => {
+      const b = box.querySelector('button[aria-checked="true"], button[aria-selected="true"]')
+      setThumb(b ? { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight } : null)
+    }
+    measure()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    ro?.observe(box)
+    return () => ro?.disconnect()
+  }, [value, options.length])
 
   const onKeyDown = (e) => {
     const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
@@ -27,8 +42,10 @@ export default function Segmented({ label, role = 'radiogroup', value, onChange,
   }
 
   return (
-    <div ref={ref} className={`seg ${className}`.trim()} role={role}
+    <div ref={ref} className={['seg', thumb && 'has-thumb', className].filter(Boolean).join(' ')} role={role}
       aria-label={label || undefined} aria-labelledby={!label ? field?.labelId : undefined} onKeyDown={onKeyDown}>
+      {thumb && <span className="seg-thumb" aria-hidden="true"
+        style={{ width: thumb.w, height: thumb.h, transform: `translate(${thumb.x}px, ${thumb.y}px)` }} />}
       {options.map((o, n) => {
         const on = o.value === value
         return (

@@ -6,7 +6,7 @@ import { useStore } from '../store.jsx'
 import { fmtDM, toYMD } from '../format.js'
 import './components.css'
 
-// "às 09:12" (hoje) · "a 12 set, 09:12" (outro dia)
+// "às 09:12" (hoje), "a 12 set, 09:12" (outro dia)
 export function syncTime(iso) {
   if (!iso) return ''
   const d = new Date(iso)
@@ -35,7 +35,7 @@ export default function SyncBanner({ className = '' }) {
       <Icon name="alert" />
       <span>
         <b>Não foi possível atualizar</b> o Google Calendar{who.length ? ` (${names(who)})` : ''}
-        {last ? ` · última ${last}` : ''}
+        {last ? `, última ${last}` : ''}
       </span>
       <Button variant="ghost" size="sm" loading={status.refreshing} loadingLabel="A atualizar…"
         onClick={() => store.refreshGcal()}>

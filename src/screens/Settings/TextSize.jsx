@@ -3,7 +3,7 @@ import { useStore } from '../../store.jsx'
 import { projectVars } from '../../color.js'
 import { fmtMoney, WEEKDAYS_ABBR, weekdayOf } from '../../format.js'
 
-// Definições › Tamanho do texto (rota #/definicoes/texto): Normal · Grande · Muito grande.
+// Definições › Tamanho do texto (rota #/definicoes/texto): Normal, Grande, Muito grande.
 // Compensa o bloqueio do zoom (spec §5): escreve --text-scale em :root e fica guardado
 // (useLocalPref('texto') → localStorage joana.v2.texto), por isso sobrevive a recarregar.
 
@@ -29,7 +29,7 @@ function PreviewRow() {
     ? { date: ev.event_date, title: ev.title, time: ev.start_time ? String(ev.start_time).slice(0, 5) : '', where: [p?.name, ev.location], value: ev.value, color: p?.color }
     : { date: today, title: 'Noiva Madalena Reis', time: '09:00', where: ['Cabelos', 'Silves'], value: 480, color: '#d46a8f' }
   const meta = [sample.time && <b key="t">{sample.time}</b>, ...sample.where].filter(Boolean)
-    .reduce((acc, x, i) => (i ? [...acc, ' · ', x] : [x]), [])
+    .reduce((acc, x, i) => (i ? [...acc, ', ', x] : [x]), [])
   return (
     <div className="row st-preview-row" data-p="" style={projectVars(sample.color)}>
       <span className="bar" />
@@ -50,7 +50,7 @@ export default function TextSize() {
   const [value, setValue] = useLocalPref('texto', 'normal')
   return (
     <div className="st-screen">
-      <TopBar kicker="Preferências" title="Tamanho do texto" avatar={false} back={{ label: 'Definições', to: '#/definicoes' }} />
+      <TopBar title="Tamanho do texto" avatar={false} back={{ label: 'Definições', to: '#/definicoes' }} />
       <div className="st-body">
         <Card pad className="st-text">
           <Segmented label="Tamanho do texto" value={textKey(value)} onChange={setValue} options={TEXT_OPTIONS} />

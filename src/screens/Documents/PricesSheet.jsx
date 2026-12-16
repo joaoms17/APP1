@@ -4,7 +4,7 @@ import { useStore } from '../../store.jsx'
 import './Documents.css'
 
 // Tabela de preços (spec §10.15): nome + preço (grava ao sair do campo, "Preço atualizado") +
-// lixo com Anular + "Novo serviço · € · [Adicionar]". Vive em Definições (PricesSection) e na folha "precos".
+// lixo com Anular + "Novo serviço, €, [Adicionar]". Vive em Definições (PricesSection) e na folha "precos".
 
 // serviços à espera do Anular
 let hiddenServices = new Set()

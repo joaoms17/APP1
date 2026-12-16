@@ -38,7 +38,7 @@ export function ForecastCard({ f, thisYear, curMonth }) {
   const detail = (m) => {
     const bits = [m.done > 0.005 && `${eur(m.done)} feito`, m.booked > 0.005 && `${eur(m.booked)} marcado`, m.estimated > 0.005 && `${eur(m.estimated)} estimado`]
       .filter(Boolean)
-    return bits.length > 1 || m.estimated > 0.005 ? bits.join(' · ') : null
+    return bits.length > 1 || m.estimated > 0.005 ? bits.join(', ') : null
   }
   const projs = f.unknownProjects || 0
   return (
@@ -91,9 +91,9 @@ export function ProjectsCard({ stats, year, thisYear, today, solo = false }) {
   const estimates = year >= thisYear
   return (
     <Card as="section" className={solo ? 'db-proj solo' : 'db-proj'} aria-labelledby={titleId}>
-      <h2 className="db-sec-title" id={titleId}>Por projeto · {year}</h2>
+      <h2 className="db-sec-title" id={titleId}>Por projeto em {year}</h2>
       <p className="db-proj-note">
-        Média por evento com valor · variação {prevNote}
+        Média por evento com valor, variação {prevNote}
       </p>
       <ul>
         {stats.map((s) => {
@@ -112,7 +112,7 @@ export function ProjectsCard({ stats, year, thisYear, today, solo = false }) {
                 <b>{p?.name || 'Projeto apagado'}</b>
                 <small>
                   {plural(s.count, 'evento', 'eventos')}
-                  {s.avg != null && <> · média {eur(s.avg)}</>}
+                  {s.avg != null && <>, média {eur(s.avg)}</>}
                 </small>
                 {pending && <small className="pend">{pending}</small>}
               </span>

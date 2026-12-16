@@ -37,12 +37,12 @@ export default function MonthCard({ year, month, onMonth, canPrev = true, canNex
   // eventos sem valor: com estimativa (este ano e seguintes, projeto com média) ou só contados
   const novalueSub = !o.estimates ? plural(g.novalue.length, 'evento sem valor', 'eventos sem valor')
     : [estN > 0 && `${plural(estN, 'evento sem valor', 'eventos sem valor')} × média do projeto`,
-      o.unknownCount > 0 && `${plural(o.unknownCount, 'evento', 'eventos')} sem média para estimar`].filter(Boolean).join(' · ')
+      o.unknownCount > 0 && `${plural(o.unknownCount, 'evento', 'eventos')} sem média para estimar`].filter(Boolean).join(', ')
   const rows = [
     {
       key: 'received', sw: 'paid', label: 'Recebido', value: rRec, evs: g.received,
       sub: [o.paidCount > 0 && plural(o.paidCount, 'evento pago', 'eventos pagos'),
-        o.depositCount > 0 && `sinal de ${plural(o.depositCount, 'evento', 'eventos')}`].filter(Boolean).join(' · '),
+        o.depositCount > 0 && `sinal de ${plural(o.depositCount, 'evento', 'eventos')}`].filter(Boolean).join(', '),
       // o que cada evento já deu (num evento com sinal, só o sinal)
       amount: (x) => ({
         text: money(x.got),
@@ -58,7 +58,7 @@ export default function MonthCard({ year, month, onMonth, canPrev = true, canNex
         ? { text: `≈ ${eur(x.est)}`, label: `estimativa ${eur(x.est)} pela média do projeto` }
         : { text: '—', label: o.estimates ? 'sem média para estimar' : 'sem valor' }),
     },
-    { key: 'zero', sw: 'zero', label: 'De 0 €', value: null, evs: g.zero, sub: `${plural(g.zero.length, 'evento', 'eventos')} · nada a receber` },
+    { key: 'zero', sw: 'zero', label: 'De 0 €', value: null, evs: g.zero, sub: `${plural(g.zero.length, 'evento', 'eventos')}, nada a receber` },
   ].filter((r) => r.evs.length > 0)
   const width = (v) => `${(v / Math.max(o.total, EPS)) * 100}%`
 
@@ -79,7 +79,7 @@ export default function MonthCard({ year, month, onMonth, canPrev = true, canNex
           <HeroNumber value={o.total} cents="never" />
           <p className="db-mo-sub">
             {plural(o.count, 'evento', 'eventos')}
-            {o.estimated > EPS && (o.valued > EPS ? ` · ${eur(rRec + rDue + rLate)} com valor + ≈ ${eur(rEst)} estimado` : ' · tudo estimado')}
+            {o.estimated > EPS && (o.valued > EPS ? `, ${eur(rRec + rDue + rLate)} com valor + ≈ ${eur(rEst)} estimado` : ', tudo estimado')}
           </p>
           {o.total > EPS && (
             <span className="db-mo-bar" aria-hidden="true">

@@ -19,7 +19,7 @@ const BAD_MONEY = 'Escreve um valor válido, por exemplo 48,20.'
 const money = (n) => fmtMoney(n, { cents: 'auto' })
 const sameText = (a, b) => foldText(a).trim() === foldText(b).trim()
 
-// "hoje, 30 set" · "ontem, 29 set" · "sáb, 12 set" · "sáb, 17 out 2025"
+// "hoje, 30 set", "ontem, 29 set", "sáb, 12 set", "sáb, 17 out 2025"
 const dayFormat = (today) => (v) => {
   if (v === today) return `hoje, ${fmtDM(v)}`
   if (v === addDays(today, -1)) return `ontem, ${fmtDM(v)}`
@@ -191,7 +191,7 @@ function ExpenseForm({ mode, ex, preset, onClose }) {
   submitRef.current = submit
 
   const remove = () => {
-    deleteExpense(ex) // "Despesa apagada · Anular"
+    deleteExpense(ex) // "Despesa apagada, Anular"
     onClose()
   }
 

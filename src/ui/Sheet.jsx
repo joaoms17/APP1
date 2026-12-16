@@ -10,7 +10,7 @@ import { getRoute, registerSheetGuard } from '../router.js'
 import './components.css'
 
 // Folha (spec §9.11): <dialog> + showModal(); no computador é um painel lateral de 480 px.
-//   variant: 'detail' (× · … sem título) · 'form' (Cancelar · título · …) · 'full' (ecrã inteiro)
+//   variant: 'detail' (×, … sem título), 'form' (Cancelar, título, …), 'full' (ecrã inteiro)
 //   dirty: false | true | 'Mudaste o valor bruto de 520 € para 450 €.' → pergunta "Descartar alterações?"
 // Fecha com ×/Cancelar, Escape, toque no fundo (pointerdown e click fora da caixa), arrastar a pega
 // e voltar do browser. Teclado do iOS: --vvh/--kb (useVisualViewport). Fundo bloqueado

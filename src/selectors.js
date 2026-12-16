@@ -396,7 +396,7 @@ export function monthOverviewOf(events, year, month, today, averages, pbe) {
 
 // previsão de um ano: o que já tem valor + os eventos sem valor estimados pela média do projeto.
 // → { done, booked, estimated, estimatedCount, unknownCount, total, byMonth: [{ done, booked, estimated }] }
-//   done = eventos até hoje com valor · booked = eventos futuros com valor · estimated = sem valor × média
+//   done = eventos até hoje com valor, booked = eventos futuros com valor, estimated = sem valor × média
 export function forecastOf(events, year, today, averages, pbe) {
   const byMonth = Array.from({ length: 12 }, () => ({ done: 0, booked: 0, estimated: 0, count: 0 }))
   let estimatedCount = 0, unknownCount = 0, estimatedOld = 0

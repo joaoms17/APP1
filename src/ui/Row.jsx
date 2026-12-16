@@ -30,7 +30,7 @@ function Lead({ kind, ymd, time, today, hidden }) {
   return <span className="lead" {...h}><span className="d">{d}</span><span className="w">{WEEKDAYS_ABBR[weekdayOf(ymd)]}</span></span>
 }
 
-// "hoje quarta 30 de setembro" · "sábado 3 de outubro" · "12 de julho de 2025"
+// "hoje quarta 30 de setembro", "sábado 3 de outubro", "12 de julho de 2025"
 export function datePhrase(ymd, today) {
   const rel = relDay(ymd, today)
   const y = ymd.slice(0, 4) !== today.slice(0, 4)
@@ -50,7 +50,7 @@ export const STATE_PHRASE = {
 }
 
 // ---------- evento ---------------------------------------------------------------
-// lead: 'date' | 'time' | 'month' · end: 'value' | 'missing' | 'recebi'
+// lead: 'date' | 'time' | 'month', end: 'value' | 'missing' | 'recebi'
 // endText/endLabel: outro valor no fim da linha e a frase dele para o nome acessível (Painel › Mês:
 // o recebido de um evento com sinal, a estimativa de um evento sem valor)
 export function EventRow({
@@ -66,7 +66,7 @@ export function EventRow({
   const hasAtt = marks && attachmentsFor('event', ev.id).length > 0
 
   const metaNode = meta ?? [lead !== 'time' && t ? <b key="t">{t}</b> : null, hideProject ? null : p?.name, ev.location]
-    .filter(Boolean).reduce((acc, x, i) => (i ? [...acc, ' · ', x] : [x]), [])
+    .filter(Boolean).reduce((acc, x, i) => (i ? [...acc, ', ', x] : [x]), [])
 
   const showsMissing = end === 'missing' || end === 'recebi'
   const receiptWord = ev.receipt_issued ? 'recibo emitido' : null
@@ -141,7 +141,7 @@ export function GoogleRow({ g, lead = 'date', blank = false, onRegister, classNa
   const { today, projectById, ignoreGoogle } = useStore()
   const p = projectById(g.project_id)
   const meta = [lead !== 'time' && g.time ? <b key="t">{g.time}</b> : null, p?.name, g.location]
-    .filter(Boolean).reduce((acc, x, i) => (i ? [...acc, ' · ', x] : [x]), [])
+    .filter(Boolean).reduce((acc, x, i) => (i ? [...acc, ', ', x] : [x]), [])
   const register = () => (onRegister ? onRegister(g) : openSheet('registar', { key: g.key }))
   return (
     <div className={cx('row g act', blank && 'blank', className)} {...pvOf(p?.color)} {...rest}>
@@ -152,7 +152,7 @@ export function GoogleRow({ g, lead = 'date', blank = false, onRegister, classNa
       <span className="main">
         <span className="title">{g.title}</span>
         <span className="meta">{meta}</span>
-        <span className="tags"><span className="mark"><Icon name="gcal" />Google · por registar</span></span>
+        <span className="tags"><span className="mark"><Icon name="gcal" />Google, por registar</span></span>
       </span>
       <span className="end">
         <span className="g-acts">
@@ -187,8 +187,8 @@ export function ExpenseRow({ ex, onOpen, className = '' }) {
       <span className="main">
         <span className="title">{ex.description}</span>
         <span className="meta">
-          <b>{fmtDM(ex.expense_date)}</b> · {p ? <><span className="dot" aria-hidden="true" />{p.name}</> : 'Geral'}
-          {ex.category ? ` · ${ex.category}` : ''}
+          <b>{fmtDM(ex.expense_date)}</b>, {p ? <><span className="dot" aria-hidden="true" />{p.name}</> : 'Geral'}
+          {ex.category ? `, ${ex.category}` : ''}
         </span>
       </span>
       <span className="end">
@@ -216,7 +216,7 @@ export function SettingsRow({ icon, avatar, title, sub, value, chevron, danger, 
 }
 
 // ---------- "A tratar" -------------------------------------------------------------------------
-// tone: late | gcal | rcpt · value (texto, vermelho em late) ou count (pílula)
+// tone: late | gcal | rcpt, value (texto, vermelho em late) ou count (pílula)
 export function TaskRow({ tone, icon, title, sub, value, count, onClick, href, className = '' }) {
   const Tag = href ? 'a' : 'button'
   return (

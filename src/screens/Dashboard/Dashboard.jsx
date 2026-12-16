@@ -11,8 +11,8 @@ import { FEATURES } from '../../features.js'
 import './Dashboard.css'
 
 // Painel (pacote E4, spec §10.13) — "Como está o ano?".
-//   #/painel/<ano> → capa (Saldo líquido) · Receita líquida · Despesas · Em atraso do ano (→ Receber)
-//   · gráficos (carregados a pedido) · Resumo mensal.
+//   #/painel/<ano> → capa (Saldo líquido), Receita líquida, Despesas, Em atraso do ano (→ Receber)
+//  , gráficos (carregados a pedido), Resumo mensal.
 // Todos os números vêm de yearTotals(ano) do store: Em atraso e futuros respeitam o ano escolhido (D19).
 
 const DashCharts = lazyWithPreload(() => import('./charts.jsx')) // sem rede, "Tentar de novo" volta a pedir o código
@@ -63,15 +63,15 @@ function Hero({ t, thisYear, desktop }) {
       </div>
       {ytd && (
         <p className="db-compare">
-          <span>Até {until}: <b>{eur(v.ytd)}</b> · {prev} no mesmo período: <b>{eur(v.ytdPrev)}</b></span>
+          <span>Até {until}: <b>{eur(v.ytd)}</b>, {prev} no mesmo período: <b>{eur(v.ytdPrev)}</b></span>
           <small>
             Ano completo de {prev}: {eur(v.prev)}
-            {v.delta != null && <> · {t.year} com o já marcado: {fmtPct(v.delta)}</>}
+            {v.delta != null && <>, {t.year} com o já marcado: {fmtPct(v.delta)}</>}
           </small>
         </p>
       )}
       <p className="sub">
-        {exp ? 'Receita líquida − despesas.' : `Bruto ${eur(t.gross)} · retido ${eur(t.retained)}.`}
+        {exp ? 'Receita líquida − despesas.' : `Bruto ${eur(t.gross)}, retido ${eur(t.retained)}.`}
         {best && ` Melhor mês: ${MONTHS_LONG[best.month]}, ${eur(best.saldo)}.`}
       </p>
       {desktop && (
@@ -101,7 +101,7 @@ function Kpis({ t }) {
         <Delta value={v} goodWhen={goodWhen} srLabel={sr} />
         {ytd && (
           <small className="db-delta-note">
-            vs {prev} até {until}{full != null && <> · ano completo {fmtPct(full)}</>}
+            vs {prev} até {until}{full != null && <>, ano completo {fmtPct(full)}</>}
           </small>
         )}
       </span>
@@ -110,7 +110,7 @@ function Kpis({ t }) {
   return (
     <div className="db-kpis">
       <Card className="db-kpi">
-        <Kpi label="Receita líquida" value={eur(t.net)} sub={`bruto ${eur(t.gross)} · retido ${eur(t.retained)}`} />
+        <Kpi label="Receita líquida" value={eur(t.net)} sub={`bruto ${eur(t.gross)}, retido ${eur(t.retained)}`} />
         {delta(ytd?.deltaNet, t.deltaNet)}
       </Card>
       <Card className="db-kpi">
@@ -121,7 +121,7 @@ function Kpis({ t }) {
   )
 }
 
-// "Em atraso · eventos de <ano>" → Receber › Em atraso
+// "Em atraso, eventos de <ano>" → Receber › Em atraso
 function OverdueTile({ t, lateCount }) {
   const late = t.overdueYear > EPS
   const sub = t.upcomingYear > EPS ? `+ ${eur(t.upcomingYear)} de eventos futuros`
@@ -135,7 +135,7 @@ function OverdueTile({ t, lateCount }) {
   return (
     <a className="card db-link" href={routeHref('#/receber/atraso')} onClick={go}>
       <span className="txt">
-        <span className="k">Em atraso · eventos de {t.year}</span>
+        <span className="k">Em atraso nos eventos de {t.year}</span>
         <span className={late ? 'v late' : 'v'}>{eur(t.overdueYear)}</span>
         <span className="s">{sub}</span>
       </span>
@@ -227,7 +227,7 @@ export default function Dashboard() {
 
   return (
     <div className="db-screen">
-      <TopBar kicker="Finanças" title="Painel" actions={<YearSelect year={year} onChange={goYear} />} />
+      <TopBar title="Painel" actions={<YearSelect year={year} onChange={goYear} />} />
       {body}
     </div>
   )

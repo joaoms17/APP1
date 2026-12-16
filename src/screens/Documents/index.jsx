@@ -15,7 +15,7 @@ export { default as PricesSheet } from './PricesSheet.jsx'
 const money = (n) => fmtMoney(n, { cents: 'auto' })
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
-// "sáb, 14 nov" (este ano) · "sáb, 22 mai 2027"
+// "sáb, 14 nov" (este ano), "sáb, 22 mai 2027"
 function dayText(ymd, today) {
   if (!ymd) return 'sem data'
   return fmtDay(ymd, { weekday: 'abbr', year: ymd.slice(0, 4) !== today.slice(0, 4) })
@@ -45,7 +45,7 @@ export function DocumentsSection() {
           const p = q.project_id ? projectById(q.project_id) : null
           return (
             <SettingsRow key={q.id} avatar={<ProjectAvatar project={p} />} title={q.client_name || 'Sem nome'}
-              sub={<>{dayText(q.event_date, today)}{q.location ? ` · ${q.location}` : ''} <QuoteBadge status={q.status} /></>}
+              sub={<>{dayText(q.event_date, today)}{q.location ? `, ${q.location}` : ''} <QuoteBadge status={q.status} /></>}
               value={money(quoteTotal(q))} onClick={() => openSheet('orcamento', q.id)} />
           )
         })}
@@ -55,7 +55,7 @@ export function DocumentsSection() {
         <h3 className="doc-card-title">Cronogramas do dia</h3>
         {withSchedule.map((ev) => (
           <SettingsRow key={ev.id} avatar={<ProjectAvatar project={projectById(ev.project_id)} />} title={ev.title}
-            sub={`${dayText(ev.event_date, today)}${ev.location ? ` · ${ev.location}` : ''} · ${plural(counts.get(ev.id), 'linha', 'linhas')}`}
+            sub={`${dayText(ev.event_date, today)}${ev.location ? `, ${ev.location}` : ''}, ${plural(counts.get(ev.id), 'linha', 'linhas')}`}
             onClick={() => openSheet('cronograma', ev.id)} />
         ))}
         <SettingsRow className="st-add" icon="plus" title="Novo cronograma" sub="Escolhe o evento" chevron={false}

@@ -36,7 +36,7 @@ export default function Login() {
   const pwRef = useRef(null)
 
   // fora da shell ninguém põe o título da janela
-  useEffect(() => { document.title = 'Entrar · Gestão Financeira' }, [])
+  useEffect(() => { document.title = 'Entrar – Gestão Financeira' }, [])
 
   const submit = async (e) => {
     e.preventDefault()
