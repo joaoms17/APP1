@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Button, Callout, Card, EmptyState, EventRow, GoogleRow, GroupHeader, HeroNumber, Icon, Kpi, Segmented,
   Skeleton, SyncBanner, TopBar, syncTime, useLocalPref, useReducedMotion,
@@ -113,6 +113,27 @@ function Hero() {
   )
 }
 
+// Trocar a ordem: cada linha (e cada cabeçalho de grupo) desliza da posição antiga para a nova (FLIP).
+// remember() guarda as posições antes da troca; depois do novo desenho, cada elemento anima a diferença.
+function useReorderSlide(dep) {
+  const box = useRef(null)
+  const before = useRef(null)
+  const reduce = useReducedMotion()
+  const rects = () => new Map([...(box.current?.querySelectorAll('[data-flip]') || [])]
+    .map((el) => [el.dataset.flip, { el, top: el.getBoundingClientRect().top }]))
+  const remember = () => { before.current = reduce ? null : rects() }
+  useLayoutEffect(() => {
+    const old = before.current
+    before.current = null
+    if (!old) return
+    for (const [k, { el, top }] of rects()) {
+      const dy = (old.get(k)?.top ?? top) - top
+      if (Math.abs(dy) > 1) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' })
+    }
+  }, [dep]) // eslint-disable-line react-hooks/exhaustive-deps
+  return { box, remember }
+}
+
 // ---------- Em atraso ---------------------------------------------------------------------------
 function Overdue() {
   const { agingGroups, today, projectById, paidAmount, receiveRemaining } = useStore()
@@ -122,6 +143,7 @@ function Overdue() {
     ? agingGroups.slice().reverse().map((g) => ({ ...g, events: g.events.slice().reverse() }))
     : agingGroups
   const { bind, exit, flash } = useRowExit(groups.flatMap((g) => g.events.map((e) => e.id)))
+  const slide = useReorderSlide(order)
 
   if (!groups.length) {
     return <EmptyState icon="check" title="Nada em atraso" text="Todos os eventos já realizados estão pagos." />
@@ -140,17 +162,18 @@ function Overdue() {
     <>
       <div className="rc-sort">
         <span>Por antiguidade</span>
-        <Button variant="ghost" size="sm" onClick={() => setOrder(recent ? 'antigos' : 'recentes')}>
+        <Button variant="ghost" size="sm" onClick={() => { slide.remember(); setOrder(recent ? 'antigos' : 'recentes') }}>
           {recent ? 'Mais recentes primeiro' : 'Mais antigos primeiro'}<Icon name="chevD" size="sm" />
         </Button>
       </div>
+      <div ref={slide.box}>
       {groups.map((g, i) => (
         <section key={g.key} className="rc-group" aria-labelledby={`rc-${g.key}`}>
-          <GroupHeader id={`rc-${g.key}`} first={i === 0} title={g.label} small={count(g.events.length, 'evento', 'eventos')}
+          <GroupHeader data-flip={`h-${g.key}`} id={`rc-${g.key}`} first={i === 0} title={g.label} small={count(g.events.length, 'evento', 'eventos')}
             summary={<span className="late">{money(g.total)}</span>} />
           <div className="rc-list">
             {g.events.map((ev) => (
-              <div key={ev.id} ref={bind(ev.id)} className="rc-item">
+              <div key={ev.id} ref={bind(ev.id)} className="rc-item" data-flip={ev.id}>
                 <EventRow ev={ev} lead="month" end="recebi" meta={meta(ev)} className={flash.has(ev.id) ? 'flash' : ''}
                   onAction={(e) => exit(e.id, () => receiveRemaining(e))} />
               </div>
@@ -158,6 +181,7 @@ function Overdue() {
           </div>
         </section>
       ))}
+      </div>
     </>
   )
 }

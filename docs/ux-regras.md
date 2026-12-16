@@ -42,3 +42,7 @@ confirmar a lista «Evitar».
 - Lei de Fitts: alvos importantes grandes e perto do dedo (mínimo 44 px)
 - Lei de Hick: menos opções por ecrã, decisão mais rápida
 - Limiar de Doherty: resposta em menos de 400 ms (esqueleto, ou mostrar já o que se fez e completar depois)
+
+## Regra geral
+- Cada animação tem de ter propósito: mostrar de onde vem, para onde vai, ou confirmar uma ação. Se for só decoração, sai.
+- Animações curtas e discretas; respeitar sempre `prefers-reduced-motion`.

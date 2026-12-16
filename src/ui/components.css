@@ -259,3 +259,25 @@ dialog.sheet.full[open] { animation-name: ui-fade; }
   .topbar-compact { left: var(--sidebar-w); }
   .topbar-compact .avatar-btn { display: none; }
 }
+
+/* ---- micro-interações (docs/ux-regras.md) ------------------------------------------------ */
+/* ícone que passa a outro: entra com crossfade desfocado (~250 ms) */
+.i-swap { animation: icon-swap 260ms var(--ease-out); }
+@keyframes icon-swap { from { opacity: 0; filter: blur(3px); transform: scale(.8); } }
+/* confirmação de uma ação: o ✓ do aviso dá um pequeno pulse quando aparece */
+.toast:not(.error) > .i { animation: tick-pulse 420ms var(--ease-out) 120ms both; }
+@keyframes tick-pulse { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
+/* botões só com ícone (computador): o nome aparece por baixo em hover e com o teclado */
+@media (hover: hover) and (min-width: 1024px) {
+  .icon-btn[data-tip] { position: relative; }
+  .icon-btn[data-tip]::after {
+    content: attr(data-tip); position: absolute; top: calc(100% + 4px); left: 50%; z-index: var(--z-toast);
+    transform: translate(-50%, -2px); opacity: 0; pointer-events: none; white-space: nowrap;
+    padding: 4px 8px; border-radius: 6px; background: var(--toast-bg); color: var(--toast-fg);
+    font-size: var(--fs-caption); font-weight: 600; transition: opacity var(--dur-2), transform var(--dur-2) var(--ease-out);
+  }
+  .icon-btn[data-tip]:hover::after, .icon-btn[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: 300ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .i-swap, .toast:not(.error) > .i { animation: none; }
+}

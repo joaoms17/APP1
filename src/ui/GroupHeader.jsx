@@ -4,9 +4,9 @@ const money = (n) => fmtMoney(n, { cents: 'auto' })
 
 // Cabeçalho de grupo: display (Outfit 600) sobre filete, sticky; resumo à direita
 // (passa para a linha de baixo quando falta espaço, nunca parte o título).
-export default function GroupHeader({ title, small, summary, first = false, action, id, className = '' }) {
+export default function GroupHeader({ title, small, summary, first = false, action, id, className = '', ...rest }) {
   return (
-    <div className={['group-head', first && 'first', className].filter(Boolean).join(' ')}>
+    <div className={['group-head', first && 'first', className].filter(Boolean).join(' ')} {...rest}>
       <h2 id={id}>{title}{small && <small>{small}</small>}</h2>
       {summary && <span className="sum">{summary}</span>}
       {action}
