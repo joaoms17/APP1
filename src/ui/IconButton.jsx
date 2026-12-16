@@ -9,7 +9,7 @@ const IconButton = forwardRef(function IconButton({
   if (import.meta.env?.DEV && !label) console.warn(`IconButton "${icon}" sem label (nome acessível obrigatório)`)
   const cls = ['icon-btn', variant !== 'default' && variant, className].filter(Boolean).join(' ')
   return (
-    <button ref={ref} type={type} className={cls} aria-label={label} {...rest}>
+    <button ref={ref} type={type} className={cls} aria-label={label} data-tip={label} {...rest}>
       <Icon name={icon} size={size} />
     </button>
   )
