@@ -5,7 +5,7 @@ import { fmtMoney, MONTHS_ABBR } from '../../format.js'
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
-// "A tratar" (spec §9.10): Em atraso · Por registar do Google. Os recibos não entram: por omissão
+// "A tratar" (spec §9.10): Em atraso, Por registar do Google. Os recibos não entram: por omissão
 // os eventos não levam recibo.
 // Cada linha esconde-se a 0 e abre Receber no separador certo; tudo a 0 → "Tudo em dia".
 export default function TasksBlock() {
@@ -35,11 +35,11 @@ export default function TasksBlock() {
 
   const oldest = receivables.oldestDate
   // "desde jul 2025" nunca se parte ao meio (com pouca largura passa inteiro para a linha de baixo)
-  const since = oldest ? ` · desde\u00a0${MONTHS_ABBR[Number(oldest.slice(5, 7)) - 1]}\u00a0${oldest.slice(0, 4)}` : ''
+  const since = oldest ? `, desde\u00a0${MONTHS_ABBR[Number(oldest.slice(5, 7)) - 1]}\u00a0${oldest.slice(0, 4)}` : ''
   const gSub = [
     gPast ? `${gPast} já ${gPast === 1 ? 'aconteceu' : 'aconteceram'}` : null,
     gNext ? count(gNext, 'próximo', 'próximos') : null,
-  ].filter(Boolean).join(' · ')
+  ].filter(Boolean).join(', ')
 
   return (
     <Card className="tasks">
@@ -49,7 +49,7 @@ export default function TasksBlock() {
       )}
       {gone > 0 && (
         <TaskRow tone="late" icon="gcal" title={gone === 1 ? 'Já não está no Google' : 'Já não estão no Google'}
-          sub="apagado ou mudado no Google · Apagar ou Manter"
+          sub="apagado ou mudado no Google: Apagar ou Manter"
           count={gone} {...link('#/receber/google')} />
       )}
       {vPast > 0 && (

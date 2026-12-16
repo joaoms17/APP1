@@ -11,10 +11,10 @@ import { ErrorPanel } from '../../shell/lazy.jsx'
 import PrintSheet, { DocHead, Ornament } from './PrintSheet.jsx'
 import './Documents.css'
 
-// Folha Orçamento (spec §10.15): Cliente · Projeto (chips) · Data · Local · Serviços (stepper 44 px) ·
-// Outro serviço · Desconto · total · Notas · barra [Ver PDF] [Guardar] · "…": Marcar como enviado ·
-// Aceite — criar evento (ou "Marcar como aceite", se já está ligado a um evento) · Apagar (Anular). Só com FEATURES.docs.
-//   openSheet('orcamento', id) · openSheet('orcamento', { preset: { project_id, event_date, location, event_id } })
+// Folha Orçamento (spec §10.15): Cliente, Projeto (chips), Data, Local, Serviços (stepper 44 px) ·
+// Outro serviço, Desconto, total, Notas, barra [Ver PDF] [Guardar], "…": Marcar como enviado ·
+// Aceite — criar evento (ou "Marcar como aceite", se já está ligado a um evento), Apagar (Anular). Só com FEATURES.docs.
+//   openSheet('orcamento', id), openSheet('orcamento', { preset: { project_id, event_date, location, event_id } })
 
 export const QUOTE_STATUS = {
   draft: { label: 'Rascunho', tone: 'neutral' },
@@ -42,7 +42,7 @@ export const useHiddenQuotes = () => useSyncExternalStore(subscribe, () => hidde
 const money = (n) => fmtMoney(n, { cents: 'auto' })
 const docMoney = (n) => fmtMoney(n, { cents: 'always' })
 const num = (s) => { const n = parseMoney(s); return Number.isFinite(n) ? n : 0 }
-const HAIR_SUB = 'Hairstyling · Penteados de noiva e eventos'
+const HAIR_SUB = 'Hairstyling, Penteados de noiva e eventos'
 
 function initialOf(q, preset, projects) {
   const p = preset || {}
@@ -97,7 +97,7 @@ function Services({ services, items, setItems }) {
   )
 }
 
-// "Outro serviço · € · [Adicionar]"
+// "Outro serviço, €, [Adicionar]"
 function OtherService({ onAdd }) {
   const [name, setName] = useState('')
   const [price, setPrice] = useState('')
@@ -263,8 +263,8 @@ function QuoteForm({ quote, preset, onClose }) {
       const evId = await latest.current.acceptQuote(linkedEvent ? { ...saved.row, event_id: linkedEvent.id } : saved.row)
       notify({
         text: linkedEvent
-          ? <>Orçamento aceite · ligado a <b>{linkedEvent.title}</b></>
-          : <>Orçamento aceite · evento de <b>{saved.row.client_name}</b> criado</>,
+          ? <>Orçamento aceite, ligado a <b>{linkedEvent.title}</b></>
+          : <>Orçamento aceite, evento de <b>{saved.row.client_name}</b> criado</>,
         icon: 'checkCircle', action: { label: 'Ver', run: () => openSheet('evento', evId) },
       })
       onClose()
@@ -335,7 +335,7 @@ function QuoteForm({ quote, preset, onClose }) {
           <MoneyInput value={f.discount} onChange={set('discount')} placeholder="0" />
         </Field>
         <div className="readout doc-total" aria-live="polite">
-          <span>Total{discount > 0 && <> · {money(subtotal)} − {money(discount)}</>}</span>
+          <span>Total{discount > 0 && <>, {money(subtotal)} − {money(discount)}</>}</span>
           <b className="money">{money(total)}</b>
         </div>
         <Field label="Notas (aparecem no orçamento)">

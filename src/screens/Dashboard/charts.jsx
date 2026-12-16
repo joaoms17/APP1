@@ -35,8 +35,8 @@ function useChartColors() {
 // cor do projeto no modo atual (darkMark no escuro, como os pontos)
 const projectColor = (p, dark) => projectVars(p.color)[dark ? '--p-d' : '--p-l']
 
-// eixo Y com valores redondos: 0 · 1 mil € · 2 mil € … (no máximo 4 intervalos). Passos 1 · 2 · 2,5 · 5 × 10ⁿ
-// a partir de 50 €, sem teto: um mês de 150 mil € dá 0 · 50 mil € … 200 mil €, nunca 12 marcas (R1-63)
+// eixo Y com valores redondos: 0, 1 mil €, 2 mil € … (no máximo 4 intervalos). Passos 1, 2, 2,5, 5 × 10ⁿ
+// a partir de 50 €, sem teto: um mês de 150 mil € dá 0, 50 mil € … 200 mil €, nunca 12 marcas (R1-63)
 function niceStep(m) {
   for (let p = 10; p < 1e15; p *= 10) {
     for (const k of [1, 2, 2.5, 5]) if (k * p >= 50 && Math.ceil(m / (k * p)) <= 4) return k * p
@@ -116,7 +116,7 @@ function Readout({ month, items }) {
       <b>{MONTHS[month]}</b>
       <span>
         {items.map((s, i) => (
-          <Fragment key={i}><span className="db-ro">{s}{i < items.length - 1 && ' ·'}</span>{' '}</Fragment>
+          <Fragment key={i}><span className="db-ro">{s}{i < items.length - 1 && ','}</span>{' '}</Fragment>
         ))}
       </span>
     </div>
@@ -135,7 +135,7 @@ const pickFrom = (onPick) => (state) => {
 function MonthRange({ month, onPick, title }) {
   return (
     <input type="range" className="sr-only db-month" min={0} max={11} step={1} value={month}
-      aria-label={`Mês fixado · ${title}`} aria-valuetext={MONTHS[month]}
+      aria-label={`Mês fixado, ${title}`} aria-valuetext={MONTHS[month]}
       onChange={(e) => onPick(Number(e.target.value))} />
   )
 }
@@ -217,7 +217,7 @@ function RevenueCard({ t, month, onPick, thisYear, curMonth, colors, height, ani
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <p className="note">{note[0]} {note.slice(1).join(' · ')}{note.length > 1 ? '.' : ''}</p>
+      <p className="note">{note[0]} {note.slice(1).join(', ')}{note.length > 1 ? '.' : ''}</p>
     </Card>
   )
 }
@@ -329,9 +329,9 @@ function KindCard({ t, split, month, onPick, colors, height, animate, axisWidth 
         {kinds.map(([k, c]) => (
           <div key={k.key} className="db-kindstat">
             <dt className="legend"><span><i className={`sq ${c}`} />{k.label}</span></dt>
-            <dd className="v">{eur(k.net)}{any && <small> · {shareOf(k.share)}</small>}</dd>
+            <dd className="v">{eur(k.net)}{any && <small>, {shareOf(k.share)}</small>}</dd>
             <dd className="s">
-              {k.count} {k.count === 1 ? 'evento' : 'eventos'}{k.avg != null && <> · média {eur(k.avg)}</>}
+              {k.count} {k.count === 1 ? 'evento' : 'eventos'}{k.avg != null && <>, média {eur(k.avg)}</>}
             </dd>
             {k.delta != null && (
               <dd className="db-delta">

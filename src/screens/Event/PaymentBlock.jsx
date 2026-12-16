@@ -7,7 +7,7 @@ import { fmtDM, fmtDMY, fmtDayShort, fmtMoney } from '../../format.js'
 const EPS = 0.005
 export const money = (n) => fmtMoney(n, { cents: 'auto' })
 
-// valor mostrado nos campos de data de pagamento: "hoje, 30 set" · "sáb, 14 nov 2026"
+// valor mostrado nos campos de data de pagamento: "hoje, 30 set", "sáb, 14 nov 2026"
 export const payDayFormat = (today) => (v) => (v === today ? `hoje, ${fmtDM(v)}` : fmtDayShort(v, { year: true }))
 
 // pagamentos por ordem de data (os que estão a gravar vão para o fim)
@@ -140,7 +140,7 @@ export default function PaymentBlock({ ev, adding, onAdding, onDraft }) {
           <div className="k">{paidAll ? 'Recebido' : 'Falta receber'}</div>
           <HeroNumber value={paidAll ? got : miss} />
         </div>
-        <div className="of">de <b>{money(total)}</b><br />líquido · bruto {money(gross)}</div>
+        <div className="of">de <b>{money(total)}</b><br />líquido, bruto {money(gross)}</div>
       </div>
       <div className="ev-pay-bar">
         <Progress value={total > 0 ? got : 1} max={total > 0 ? total : 1} label={`Recebido ${money(got)} de ${money(total)}`} />

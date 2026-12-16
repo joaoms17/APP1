@@ -1,5 +1,5 @@
 // Sessão do Supabase para quem precisa dela sem a pedir de novo (sidebar, Definições).
-//   const session = useSession()      // undefined = ainda a saber · null = sem sessão
+//   const session = useSession()      // undefined = ainda a saber, null = sem sessão
 //   const { name, email } = accountOf(session)
 import { createContext, useContext } from 'react'
 

@@ -4,10 +4,10 @@ import { MONTHS_ABBR, MONTHS_LONG, cap, fmtMoney } from '../../format.js'
 import { FEATURES } from '../../features.js'
 
 // Resumo mensal (spec §9.19): valores arredondados ao euro, linha Total com filete.
-// Telemóvel: Mês · Líquido · Saldo · ⌄ — tocar num mês mostra Bruto, Retido, ano anterior e Despesa
+// Telemóvel: Mês, Líquido, Saldo, ⌄ — tocar num mês mostra Bruto, Retido, ano anterior e Despesa
 // (o botão está no nome do mês e a área de toque estende-se à linha inteira, em CSS).
 // Computador: as 7 colunas, com a 1.ª fixa ao deslizar.
-// Sem despesas (FEATURES.expenses): saem Despesa e Saldo; no telemóvel fica Mês · Líquido · Bruto.
+// Sem despesas (FEATURES.expenses): saem Despesa e Saldo; no telemóvel fica Mês, Líquido, Bruto.
 const EXP = FEATURES.expenses
 
 const eur = (n) => fmtMoney(n, { cents: 'never' })
@@ -23,7 +23,7 @@ function FullTable({ t }) {
   return (
     <div className="db-tscroll">
       <table className="tbl">
-        <caption>{t.year} · valores arredondados ao euro</caption>
+        <caption>{t.year}, valores arredondados ao euro</caption>
         <thead>
           <tr>
             <th scope="col">Mês</th><th scope="col">Bruto</th><th scope="col">Líquido</th><th scope="col">Retido</th>
@@ -68,7 +68,7 @@ function CompactTable({ t }) {
   return (
     <div className="db-tscroll compact">
       <table className="tbl">
-        <caption>{t.year} · valores arredondados ao euro · toca num mês para ver {EXP ? `bruto, retido, ${prev} e despesa` : `retido e ${prev}`}</caption>
+        <caption>{t.year}, valores arredondados ao euro, toca num mês para ver {EXP ? `bruto, retido, ${prev} e despesa` : `retido e ${prev}`}</caption>
         <thead>
           <tr>
             <th scope="col">Mês</th><th scope="col">Líquido</th><th scope="col">{EXP ? 'Saldo' : 'Bruto'}</th>

@@ -54,7 +54,7 @@ export default function EventDetail({ id, onClose }) {
   const hasPayments = (paymentsByEvent.get(ev.id) || []).length > 0
   const legacy = !!ev.paid && !hasPayments && Number(ev.value) > 0
   const atts = attachmentsFor('event', ev.id)
-  // "Hoje · quarta, 30 de setembro" · "Sábado · 3 de outubro" (sem repetir o dia) · "Sábado, 17 de outubro"
+  // "Hoje, quarta, 30 de setembro", "Sábado, 3 de outubro" (sem repetir o dia), "Sábado, 17 de outubro"
   const rel = relDay(ev.event_date, today)
   const otherYear = ev.event_date.slice(0, 4) !== today.slice(0, 4)
   const relIsWeekday = rel && !['Hoje', 'Amanhã', 'Ontem'].includes(rel)
@@ -131,7 +131,7 @@ export default function EventDetail({ id, onClose }) {
         {p && <span className="ev-pchip"><Dot project={p} size="lg" />{p.name}</span>}
         <h2 className="ev-title" id={titleId} tabIndex={-1}>{ev.title}</h2>
         <div className="ev-facts">
-          <span><Icon name="calendar" />{rel && <b>{rel}</b>}{rel ? `· ${day}` : day}</span>
+          <span><Icon name="calendar" />{rel && <b>{rel}</b>}{rel ? `, ${day}` : day}</span>
           {time && <span><Icon name="clock" />{time}</span>}
           {ev.location && <span><Icon name="pin" />{ev.location}</span>}
         </div>

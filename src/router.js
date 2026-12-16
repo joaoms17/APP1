@@ -176,7 +176,7 @@ function start() {
   window.addEventListener('keydown', onKey)
 }
 
-// ---------- atalhos globais: "/" Procurar · "N" Novo ------------------------
+// ---------- atalhos globais: "/" Procurar, "N" Novo ------------------------
 const isEditable = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
 function onKey(e) {
   if (!shortcuts || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || isEditable(e.target)) return
@@ -212,7 +212,7 @@ export function useRoute() {
   return useSyncExternalStore(subscribe, getRoute, getRoute)
 }
 
-// navigate('#/receber/google') · navigate('#/agenda', { replace: true })
+// navigate('#/receber/google'), navigate('#/agenda', { replace: true })
 export function navigate(to, { replace = false } = {}) {
   start()
   if (pendingBack) { queued.push(() => navigate(to, { replace })); return }
@@ -248,7 +248,7 @@ function guarded(nextSheet, go) {
   guard.confirm().then((ok) => { if (ok) go() })
 }
 
-// openSheet('evento', 'ev-1') · openSheet('novo', { kind: 'evento', data: '2026-10-17' }) · openSheet('registar', { key })
+// openSheet('evento', 'ev-1'), openSheet('novo', { kind: 'evento', data: '2026-10-17' }), openSheet('registar', { key })
 export function openSheet(type, idOrParams) {
   start()
   if (pendingBack) { queued.push(() => openSheet(type, idOrParams)); return }

@@ -13,9 +13,9 @@ import { db } from '../../supabase'
 import TextSize, { textLabel } from './TextSize.jsx'
 import './Settings.css'
 
-// Definições (rota #/definicoes, spec §10.14): Conta · Projetos (+ Anteriores) · Calendários Google ·
-// Preferências (Tamanho do texto em #/definicoes/texto) · Documentos e Tabela de preços (só com
-// FEATURES.docs) · Sessão. Ecrã empilhado: "‹ Voltar" para o separador de onde se veio.
+// Definições (rota #/definicoes, spec §10.14): Conta, Projetos (+ Anteriores), Calendários Google ·
+// Preferências (Tamanho do texto em #/definicoes/texto), Documentos e Tabela de preços (só com
+// FEATURES.docs), Sessão. Ecrã empilhado: "‹ Voltar" para o separador de onde se veio.
 
 // Documentos só descem se a flag estiver ligada (código à parte, como o Painel)
 const DocumentsSection = lazy(() => import('../Documents/index.jsx').then((m) => ({ default: m.DocumentsSection })))
@@ -23,13 +23,13 @@ const PricesSection = lazy(() => import('../Documents/index.jsx').then((m) => ({
 
 const money = (n) => fmtMoney(n, { cents: 'never' })
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
-// " · média 150 €" (só quando há eventos com valor)
-const avg = (total, n) => (n > 0 ? ` · média ${money(total / n)}` : '')
+// ", média 150 €" (só quando há eventos com valor)
+const avg = (total, n) => (n > 0 ? `, média ${money(total / n)}` : '')
 
 // ---------- ajudas partilhadas com as folhas do projeto e do calendário ----------------------
 export const kindLabel = (p) => (p?.kind === 'hair' ? 'Cabelos' : 'Música')
 
-// período de atividade: "Inativo" · "2024–2025" · "desde 2024" · "até 2025" · "sempre ativo"
+// período de atividade: "Inativo", "2024–2025", "desde 2024", "até 2025", "sempre ativo"
 export function periodLabel(p) {
   if (p.active === false) return 'Inativo'
   const from = p.active_from ?? null
@@ -51,7 +51,7 @@ export function shortCalUrl(url) {
   return tail.length ? `…/${tail.join('/')}` : url
 }
 
-// estado de um calendário: "atualizado às 09:12" · "Não foi possível atualizar" · "a atualizar…"
+// estado de um calendário: "atualizado às 09:12", "Não foi possível atualizar", "a atualizar…"
 export function calState(status, refreshing) {
   if (!status) return { tone: 'wait', text: refreshing ? 'a atualizar…' : 'por atualizar' }
   if (status.ok) return { tone: 'ok', text: `atualizado ${syncTime(status.lastOkAt || status.at)}` }
@@ -100,14 +100,14 @@ function Projects() {
   const gtag = <span className="st-gtag"><Icon name="gcal" size="sm" />Google</span>
 
   return (
-    <Section id="st-proj" title="Projetos" note={`${plural(active.length, 'ativo', 'ativos')} · total em ${year}`}>
+    <Section id="st-proj" title="Projetos" note={`${plural(active.length, 'ativo', 'ativos')}, total em ${year}`}>
       <div className="card">
         {active.map((p) => {
           const s = statOf(p)
           const kind = kindLabel(p)
           return (
             <SettingsRow key={p.id} avatar={<ProjectAvatar project={p} />} title={p.name}
-              sub={<>{kind !== p.name && `${kind} · `}{plural(s.n, 'evento', 'eventos')} em {year}{avg(s.total, s.valued)}{hasGoogle(p) && <> · {gtag}</>}</>}
+              sub={<>{kind !== p.name && `${kind}, `}{plural(s.n, 'evento', 'eventos')} em {year}{avg(s.total, s.valued)}{hasGoogle(p) && <>, {gtag}</>}</>}
               value={money(s.total)} onClick={() => openSheet('projeto', p.id)} />
           )
         })}
@@ -116,7 +116,7 @@ function Projects() {
           <button type="button" className="srow st-old" aria-expanded={open} aria-controls="st-old-list"
             onClick={() => setOpen((o) => !o)}>
             <span className="s-ic"><Icon name="box" /></span>
-            <span><b>Anteriores</b><small>{old.map((p) => p.name).join(' · ')}</small></span>
+            <span><b>Anteriores</b><small>{old.map((p) => p.name).join(', ')}</small></span>
             <span className="v">{old.length}</span>
             <Icon name="chevD" className="chev" />
           </button>
@@ -128,7 +128,7 @@ function Projects() {
               const kind = kindLabel(p)
               return (
                 <SettingsRow key={p.id} avatar={<ProjectAvatar project={p} />} title={p.name}
-                  sub={<>{kind !== p.name && `${kind} · `}{plural(s.nAll, 'evento', 'eventos')}{avg(s.all, s.valuedAll)} <Badge tone="neutral">{periodLabel(p)}</Badge></>}
+                  sub={<>{kind !== p.name && `${kind}, `}{plural(s.nAll, 'evento', 'eventos')}{avg(s.all, s.valuedAll)} <Badge tone="neutral">{periodLabel(p)}</Badge></>}
                   value={<>{money(s.all)}<small>desde sempre</small></>} onClick={() => openSheet('projeto', p.id)} />
               )
             })}
@@ -170,7 +170,7 @@ function Calendars() {
                   {st.tone !== 'fail' && <small className={`st-state st-${st.tone}`}><i aria-hidden="true" />{st.text}</small>}
                   {st.tone === 'fail' && (
                     <span className="st-fail">
-                      <small><Icon name="alert" size="sm" /><b>{st.text}</b>{st.last && ` · ${st.last}`}</small>
+                      <small><Icon name="alert" size="sm" /><b>{st.text}</b>{st.last && `, ${st.last}`}</small>
                       {st.message && <small className="st-why">{st.message}</small>}
                       <Button variant="ghost" size="sm" icon="refresh" loading={refreshing} loadingLabel="A atualizar…"
                         onClick={() => refreshGcal()}>
@@ -260,7 +260,7 @@ export default function Settings() {
 
   return (
     <div className="st-screen">
-      <TopBar kicker="Conta e configuração" title="Definições" avatar={false} back={{ label: back.label, to: back.href }} />
+      <TopBar title="Definições" avatar={false} back={{ label: back.label, to: back.href }} />
       <div className="st-body">
         <Card className="st-acct">
           <Avatar size="lg" />
@@ -291,7 +291,7 @@ export default function Settings() {
           </div>
         </Section>
 
-        <p className="st-ver"><i aria-hidden="true" />Gestão Financeira · versão 2.0</p>
+        <p className="st-ver"><i aria-hidden="true" />Gestão Financeira, versão 2.0</p>
       </div>
     </div>
   )

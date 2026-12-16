@@ -65,7 +65,7 @@ export default function MapSheet({ year, month, onClose }) {
       const color = projectById(e0.project_id)?.color || '#888'
       const m = Lf.circleMarker(ll, { radius: list.length > 1 ? 11 : 8, color: '#fff', weight: 2, fillColor: color, fillOpacity: 0.95 })
       const html = `<b>${esc(e0.location)}</b><ul class="ag-map-pop">${list.map((e) =>
-        `<li><a href="#" data-ev="${esc(e.id)}">${esc(fmtDM(e.event_date))} · ${esc(e.title)}</a> <small>${esc(projectById(e.project_id)?.name || '')}</small></li>`).join('')}</ul>`
+        `<li><a href="#" data-ev="${esc(e.id)}">${esc(fmtDM(e.event_date))}, ${esc(e.title)}</a> <small>${esc(projectById(e.project_id)?.name || '')}</small></li>`).join('')}</ul>`
       m.bindPopup(html)
       m.on('popupopen', (ev) => {
         ev.popup.getElement()?.querySelectorAll('a[data-ev]').forEach((a) => {
@@ -85,7 +85,7 @@ export default function MapSheet({ year, month, onClose }) {
     geoSweep.running ? `a procurar locais (${geoSweep.done} de ${geoSweep.total})…`
       : missing ? `${missing} sem local encontrado (edita e escolhe uma sugestão)` : null,
     !geoReady ? 'falta correr o SQL do mapa (supabase/events_geo.sql)' : null,
-  ].filter(Boolean).join(' · ')
+  ].filter(Boolean).join(', ')
 
   return (
     <Sheet variant="detail" title="Mapa do mês" onClose={onClose} className="ag-map-sheet">

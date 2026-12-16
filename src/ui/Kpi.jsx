@@ -1,7 +1,7 @@
 import Icon from './Icon.jsx'
 import { fmtPct } from '../format.js'
 
-// Indicador: rótulo · valor · nota. to (href da rota) ou onClick tornam-no tocável (com ›).
+// Indicador: rótulo, valor, nota. to (href da rota) ou onClick tornam-no tocável (com ›).
 export default function Kpi({ label, value, sub, to, onClick, className = '' }) {
   const body = (
     <>

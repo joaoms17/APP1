@@ -12,8 +12,8 @@ import { ErrorPanel } from '../../shell/lazy.jsx'
 import { calState, shortCalUrl } from './Settings.jsx'
 import './Settings.css'
 
-// Folha Editar/Novo projeto (spec §10.14): Nome · Tipo · Cor (9 amostras + cor livre) · Ativo desde/até ·
-// Ativo · Ordem · Logotipo (sempre visível) · calendários em leitura · Ver no Painel · "…" › Apagar.
+// Folha Editar/Novo projeto (spec §10.14): Nome, Tipo, Cor (9 amostras + cor livre), Ativo desde/até ·
+// Ativo, Ordem, Logotipo (sempre visível), calendários em leitura, Ver no Painel, "…" › Apagar.
 // Só grava em "Guardar projeto"; o logotipo grava logo (como os anexos), com Anular ao remover.
 
 // paleta pastel validada para daltonismo (mesma ordem do seed) — nomes para leitores de ecrã
@@ -415,7 +415,7 @@ function ProjectForm({ project: p, onClose }) {
                 return (
                   <span key={c.id} className="it">
                     <Icon name={st.tone === 'fail' ? 'alert' : 'gcal'} size="sm" />
-                    <span>{shortCalUrl(c.url)} · <span className={`st-${st.tone}`}>{st.tone === 'fail' ? 'não foi possível atualizar' : st.text}</span></span>
+                    <span>{shortCalUrl(c.url)}, <span className={`st-${st.tone}`}>{st.tone === 'fail' ? 'não foi possível atualizar' : st.text}</span></span>
                   </span>
                 )
               }) : <span className="it none">Nenhum calendário ligado.</span>}
@@ -428,7 +428,7 @@ function ProjectForm({ project: p, onClose }) {
 
         {p && (
           <SheetLink to={`#/painel/${today.slice(0, 4)}`} icon="chart" onClose={onClose}>
-            Ver no Painel · desde sempre <span className="money">{money(allTotal)}</span>
+            Ver no Painel, desde sempre <span className="money">{money(allTotal)}</span>
           </SheetLink>
         )}
 

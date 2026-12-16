@@ -33,7 +33,7 @@ export default function TodayCard({ ev, compact = false, now, flash = false, cla
   const started = ev.event_date < today || !t || t <= now
   const canReceive = mis > 0.005 && started
   const note = !compact && ev.notes ? String(ev.notes).split('\n')[0].trim() : ''
-  const where = [p?.name, ev.location, note].filter(Boolean).join(' · ')
+  const where = [p?.name, ev.location, note].filter(Boolean).join(', ')
   const label = [ev.title, 'hoje', t || 'sem hora', p?.name, ev.location, money(ev.value), STATE_PHRASE[st](money(mis)), gone && 'já não está no Google']
     .filter(Boolean).join(', ')
 

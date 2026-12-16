@@ -18,8 +18,8 @@ export default function StatusBadge({ ev, always = false }) {
   if (st === 'novalue') return <Badge tone="neutral">Valor pendente</Badge>
   if (st === 'zero') return null // evento de 0 € confirmado: o valor ao lado já diz 0 € (nada a receber)
   if (st === 'paid') return always || ev.event_date >= today ? <Badge tone="paid" icon="check">Recebido</Badge> : null
-  if (st === 'partial') return <Badge tone="partial">Sinal · falta {money(mis)}</Badge>
-  if (st === 'partial-overdue') return <Badge tone="overdue">Em atraso · falta {money(mis)}</Badge>
+  if (st === 'partial') return <Badge tone="partial">Sinal, falta {money(mis)}</Badge>
+  if (st === 'partial-overdue') return <Badge tone="overdue">Em atraso, falta {money(mis)}</Badge>
   if (st === 'overdue') return <Badge tone="overdue">Em atraso</Badge>
   return always ? <Badge tone="due">Por receber</Badge> : null
 }

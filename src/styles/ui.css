@@ -27,11 +27,10 @@ svg.i.lg { width: 24px; height: 24px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .money { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.005em; }
 .neg { color: var(--ink); }
-/* número de capa: 800, cêntimos a 60 %, algarismos proporcionais (é um número sozinho, não uma
-   coluna — nas colunas de valores, .money e as tabelas usam tabular-nums). */
+/* número de capa: 800, cêntimos a 60 %, algarismos tabulares (conta até ao novo valor sem dançar) */
 .hero-num {
   font-family: var(--font-display); font-weight: 800; font-size: var(--fs-hero);
-  letter-spacing: -0.02em; line-height: 1; white-space: nowrap;
+  letter-spacing: -0.02em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 .hero-num .c { font-size: 0.6em; letter-spacing: -0.01em; }
 .hero-num .sg { font-family: var(--font-sans); font-weight: 600; font-size: .62em; margin-right: .06em; vertical-align: .12em; }
@@ -115,7 +114,7 @@ svg.i.lg { width: 24px; height: 24px; }
   transition: transform var(--dur-1) var(--ease-out), background var(--dur-2);
   text-decoration: none;
 }
-.btn:active { transform: scale(.98); }
+.btn:active { transform: scale(.96); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 .btn.sm { --h: 36px; padding: 0 14px; font-size: var(--fs-meta); border-radius: 10px; }
 .btn.sm::before { content: ''; position: absolute; inset: -4px -2px; } /* área de 44 px */
@@ -143,8 +142,9 @@ svg.i.lg { width: 24px; height: 24px; }
 .btn.row-act .i.add { color: var(--accent-text); }
 .icon-btn {
   width: var(--hit); height: var(--hit); border-radius: 50%; display: inline-grid; place-items: center;
-  color: var(--ink-2); flex: none;
+  color: var(--ink-2); flex: none; transition: transform var(--dur-1) var(--ease-out), background var(--dur-2);
 }
+.icon-btn:active { transform: scale(.96); }
 @media (hover: hover) { .icon-btn:hover { background: var(--surface-sunken); } }
 .icon-btn.outlined { box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
 .icon-btn.danger { color: var(--critical-fg); }
@@ -152,8 +152,17 @@ svg.i.lg { width: 24px; height: 24px; }
 /* ---- segmented -------------------------------------------------------- */
 .seg {
   display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px;
-  padding: 2px; border-radius: 10px; background: var(--seg-track);
+  padding: 2px; border-radius: 10px; background: var(--seg-track); position: relative;
 }
+/* indicador que desliza para a opção escolhida (posição e largura animadas em conjunto) */
+.seg-thumb {
+  position: absolute; top: 0; left: 0; border-radius: 8px; pointer-events: none;
+  background: var(--seg-on); box-shadow: 0 1px 2px rgba(36, 26, 41, .12), 0 0 0 .5px rgba(36, 26, 41, .06);
+  transition: transform var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out), height var(--dur-3) var(--ease-out);
+}
+.seg > button { z-index: 1; }
+.seg.has-thumb > button[aria-checked="true"], .seg.has-thumb > button[aria-pressed="true"],
+.seg.has-thumb > button[aria-selected="true"] { background: transparent; box-shadow: none; }
 .seg > button {
   min-height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   color: var(--ink-2); font-size: var(--fs-meta); font-weight: 600; position: relative;
@@ -226,9 +235,9 @@ svg.i.lg { width: 24px; height: 24px; }
 .list { display: grid; background: var(--surface); border-radius: var(--radius-md); padding: 0 12px 0 10px; box-shadow: var(--elev-1); }
 .list:empty { display: none; }
 /* coluna do dia/hora cresce com o Tamanho do texto; --row-inset = onde começa o texto (filetes, notas) */
-:root { --row-lead: calc(40 * var(--u)); --row-inset: calc(15px + var(--row-lead)); }
+:root { --row-lead: calc(40 * var(--u)); --row-inset: calc(20px + var(--row-lead)); }
 .row {
-  display: grid; grid-template-columns: 3px var(--row-lead) minmax(0, 1fr) auto; column-gap: 12px; align-items: start;
+  display: grid; grid-template-columns: 8px var(--row-lead) minmax(0, 1fr) auto; column-gap: 12px; align-items: start;
   width: 100%; text-align: left; padding: 12px 0; position: relative; color: inherit; text-decoration: none;
   border-radius: var(--radius-sm);
 }
@@ -243,8 +252,9 @@ html {
 @media (min-width: 1024px) { html { scroll-padding-bottom: 16px; } }
 @media (hover: hover) { .row:hover { background: color-mix(in srgb, var(--surface-sunken) 50%, var(--surface)); } }
 .row:active { background: var(--surface-sunken); }
-.row .bar { align-self: stretch; margin: 3px 0; width: 3px; border-radius: 2px; background: var(--p); }
-.row.g .bar { background: repeating-linear-gradient(to bottom, var(--p) 0 4px, transparent 4px 7px); }
+/* projeto: um ponto de cor ao lado do dia (nunca uma borda colorida à esquerda) */
+.row .bar { align-self: start; margin-top: calc(10 * var(--u)); width: 8px; height: 8px; border-radius: 50%; background: var(--p); }
+.row.g .bar { background: transparent; box-shadow: inset 0 0 0 2px var(--p); } /* Google por registar: anel */
 .row .lead { display: grid; justify-items: center; line-height: 1.05; padding-top: 1px; }
 .row .lead .d { font-size: var(--fs-heading); font-weight: 800; font-variant-numeric: tabular-nums; }
 .row .lead .w { font-size: var(--fs-caption); font-weight: 400; color: var(--muted); margin-top: 2px; }
@@ -294,14 +304,15 @@ html {
 .card.pad { padding: var(--sp-4); }
 .section-title { font-size: var(--fs-meta); font-weight: 600; color: var(--ink-2); letter-spacing: .01em; }
 
-/* cartão do evento de hoje — "bilhete leve": canhoto com a hora + faixa e lavagem subtil da cor do projeto */
+/* cartão do evento de hoje — "bilhete leve": canhoto com a hora e o ponto da cor do projeto */
 .today-card {
   position: relative; display: grid; grid-template-columns: calc(62 * var(--u)) minmax(0, 1fr); column-gap: 12px; width: 100%; text-align: left; color: inherit;
   padding: 14px 14px 12px 18px; border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--elev-1);
 }
-.today-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--p); }
+/* projeto: um ponto de cor junto à hora (nunca uma faixa colorida à esquerda) */
+.today-card::before { content: ''; position: absolute; left: 6px; top: calc(14px + 7 * var(--u)); width: 8px; height: 8px; border-radius: 50%; background: var(--p); }
 .today-card .time {
   /* 20 px com algarismos tabulares: "09:00" e "21:30" ficam com a mesma largura, longe do filete tracejado */
   font-family: var(--font-display); font-weight: 800; font-size: calc(20 * var(--u)); line-height: 1.05; padding-top: 2px;
@@ -566,7 +577,7 @@ table.tbl .x { width: 28px; color: var(--muted); }
   .day .num { width: 28px; height: 26px; font-size: var(--fs-meta); justify-self: start; }
   .day .dots { display: none; }
   .day .pills { display: grid; gap: 3px; }
-  .pill-ev { display: block; font-size: var(--fs-caption); font-weight: 600; line-height: 20px; height: 20px; padding: 0 6px 0 7px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--p) 14%, var(--surface)); box-shadow: inset 2px 0 0 var(--p); color: var(--ink); }
+  .pill-ev { display: block; font-size: var(--fs-caption); font-weight: 600; line-height: 20px; height: 20px; padding: 0 6px 0 7px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--p) 14%, var(--surface)); color: var(--ink); }
   .pill-ev b { display: none; font-weight: 600; color: var(--ink-2); margin-right: 3px; }
   .pill-ev.g { background: transparent; box-shadow: inset 0 0 0 1px var(--p); outline: 1px dashed transparent; border: 0; }
   .pill-more { font-size: var(--fs-caption); font-weight: 600; color: var(--muted); padding-left: 6px; }

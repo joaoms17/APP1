@@ -10,9 +10,9 @@ import { ErrorPanel } from '../../shell/lazy.jsx'
 import PrintSheet, { DocHead, Ornament } from './PrintSheet.jsx'
 import './Documents.css'
 
-// Folha Cronograma do dia (spec §10.15): linhas Hora · Quem · Serviço · lixo; "+ Adicionar linha";
+// Folha Cronograma do dia (spec §10.15): linhas Hora, Quem, Serviço, lixo; "+ Adicionar linha";
 // barra [Ver PDF] [Guardar]. Sem evento (Definições › Novo cronograma): "Cronograma para que evento?".
-//   openSheet('cronograma', eventId) · openSheet('cronograma')
+//   openSheet('cronograma', eventId), openSheet('cronograma')
 
 const blankLine = () => ({ time_at: '', person: '', service: '' })
 const cleanLines = (rows) => rows
@@ -56,7 +56,7 @@ function SchedulePrint({ ev, rows, project, onClose }) {
       <h1 className="doc-title">Cronograma do dia</h1>
       <div className="doc-meta">
         <div><b>{ev.title}</b></div>
-        <div>{fmtDate(ev.event_date)}{ev.location ? ` · ${ev.location}` : ''}</div>
+        <div>{fmtDate(ev.event_date)}{ev.location ? `, ${ev.location}` : ''}</div>
       </div>
       <table className="doc-table">
         <thead><tr><th scope="col">Hora</th><th scope="col">Quem</th><th scope="col">Serviço</th></tr></thead>
@@ -141,7 +141,7 @@ function ScheduleForm({ ev, onClose }) {
       <form id={formId} className="stack" onSubmit={submit} noValidate>
         <div className="doc-ev">
           <b>{ev.title}</b>
-          <small>{fmtDayLong(ev.event_date, { year: true })}{ev.location ? ` · ${ev.location}` : ''}{project ? ` · ${project.name}` : ''}</small>
+          <small>{fmtDayLong(ev.event_date, { year: true })}{ev.location ? `, ${ev.location}` : ''}{project ? `, ${project.name}` : ''}</small>
         </div>
         <p className="doc-hint">Quem se penteia a que horas: no PDF fica ordenado por hora. Partilha-o com a noiva.</p>
         <div className="doc-lines">

@@ -9,7 +9,7 @@ import { ago, cap, fmtMoney, fmtMonth } from '../../format.js'
 import './Receber.css'
 
 // Receber (spec §10.11): capa com o que está em atraso, a receber e sinais; separadores
-// Em atraso · Por registar ligados à rota (#/receber/atraso|google). O antigo #/receber/recibos cai
+// Em atraso, Por registar ligados à rota (#/receber/atraso|google). O antigo #/receber/recibos cai
 // em Em atraso: por omissão os eventos não levam recibo, por isso não há recibos "em falta".
 
 const SUBS = ['atraso', 'google']
@@ -19,7 +19,7 @@ const UPCOMING = '#/agenda/lista?q=&quando=proximos&estado=porreceber'
 
 const money = (n) => fmtMoney(n, { cents: 'auto' })
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
-const joinMeta = (xs) => xs.filter(Boolean).reduce((acc, x, i) => (i ? [...acc, ' · ', x] : [x]), [])
+const joinMeta = (xs) => xs.filter(Boolean).reduce((acc, x, i) => (i ? [...acc, ', ', x] : [x]), [])
 
 // linha que sai ("Recebi"): colapsa em 200 ms e só depois grava; se voltar (Anular), pisca
 function useRowExit(ids) {
@@ -93,12 +93,12 @@ function Hero() {
   const n = r.overdue.length
   const oldest = r.oldestDate ? fmtMonth(r.oldestDate, { year: true }) : ''
   const sub = !n ? 'Tudo recebido até hoje.'
-    : n === 1 ? `1 evento · de ${oldest}` : `${n} eventos · o mais antigo é de ${oldest}`
+    : n === 1 ? `1 evento, de ${oldest}` : `${n} eventos, o mais antigo é de ${oldest}`
   const up = r.upcoming.length
   return (
     <Card as="section" className="hero rc-hero" aria-label="Resumo das cobranças">
       <div>
-        <div className="label"><Icon name="alert" size="sm" />Em atraso · eventos já realizados</div>
+        <div className="label"><Icon name="alert" size="sm" />Em atraso nos eventos já realizados</div>
         <HeroNumber value={r.overdueTotal} tone={n ? 'overdue' : 'default'} />
         <div className="sub">{sub}</div>
       </div>
@@ -322,7 +322,7 @@ export default function Receber() {
 
   return (
     <div className="rc-screen">
-      <TopBar kicker="Cobranças" title="Receber" />
+      <TopBar title="Receber" />
       <SyncBanner className="rc-banner" />
       <Hero />
       <Segmented role="tablist" label="O que tratar" className="rc-tabs" value={sub} options={tabs}

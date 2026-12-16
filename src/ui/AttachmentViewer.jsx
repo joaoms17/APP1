@@ -78,7 +78,7 @@ function usePinchZoom(active) {
 }
 
 // Visualizador de anexo (folha 'anexo', spec §10.10): ecrã inteiro, [Partilhar] [Abrir] [Remover].
-// Remover → "Anexo removido · Anular" (só sai da base de dados quando o toast expira).
+// Remover → "Anexo removido, Anular" (só sai da base de dados quando o toast expira).
 export default function AttachmentViewer({ id, onClose }) {
   const { attachmentById, removeAttachmentDeferred } = useStore()
   const att = attachmentById(id)

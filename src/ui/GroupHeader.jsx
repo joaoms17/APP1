@@ -15,7 +15,7 @@ export default function GroupHeader({ title, small, summary, first = false, acti
 }
 
 // Resumo de um grupo de eventos pela regra única (spec §9.9):
-// tudo recebido → "1 242 € · recebido" · nada → "969,50 € por receber" · misto → "920 € · falta 770 €"
+// tudo recebido → "1 242 €, recebido", nada → "969,50 € por receber", misto → "920 €, falta 770 €"
 // só Google → "1 por registar". missingFn = missing do store.
 // eventos sem valor ("valor pendente": o estado 'novalue' — 0 €, sem pagamentos nem marcado como recebido)
 // contam à parte, não como "recebido". stateFn = eventState do store (sem ele, aproxima sem os pagamentos)
@@ -30,8 +30,8 @@ export function eventsSummary(evs, missingFn, googleCount = 0, stateFn = null) {
   if (!valued.length) return pendTxt
   const tot = valued.reduce((a, e) => a + (Number(e.value) || 0), 0)
   const miss = valued.reduce((a, e) => a + missingFn(e), 0)
-  const tail = pendTxt ? ` · ${pendTxt}` : ''
-  if (miss < 0.005) return tot < 0.005 ? <><b>{money(0)}</b>{tail}</> : <><b>{money(tot)}</b> · recebido{tail}</> // só eventos de 0 €
+  const tail = pendTxt ? `, ${pendTxt}` : ''
+  if (miss < 0.005) return tot < 0.005 ? <><b>{money(0)}</b>{tail}</> : <><b>{money(tot)}</b>, recebido{tail}</> // só eventos de 0 €
   if (Math.abs(miss - tot) < 0.005) return <><b>{money(tot)}</b> por receber{tail}</>
-  return <><b>{money(tot)}</b> · falta {money(miss)}{tail}</>
+  return <><b>{money(tot)}</b>, falta {money(miss)}{tail}</>
 }

@@ -10,7 +10,7 @@ import { ItemRows, mergeItems } from './AgendaList.jsx'
 const pad = (n) => String(n).padStart(2, '0')
 const isEditable = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
 
-// Agenda › Mês (spec §10.5): calendário + o dia selecionado (hora à esquerda) + "A seguir · próximos 7 dias".
+// Agenda › Mês (spec §10.5): calendário + o dia selecionado (hora à esquerda) + "A seguir, próximos 7 dias".
 // O dia vive na rota (#/agenda/mes/<ymd>); mudar de mês seleciona o dia 1 (ou hoje, no mês atual).
 export default function MonthView({ day, active = false, flashId = null }) {
   const { today, eventsAsc, googleByDay, missing, projects, eventState } = useStore()

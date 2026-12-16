@@ -28,7 +28,7 @@ const eur2 = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR'
 const toCents = (n) => Math.round((Number(n) || 0) * 100) / 100
 
 // fmtMoney(n) — sem opções mantém o formato da v1 (sempre com cêntimos: "520,00 €").
-// fmtMoney(n, { cents }) — v2: 'auto' (520 € · 269,50 €) · 'never' (16 753 €) · 'always' (−22,53 €);
+// fmtMoney(n, { cents }) — v2: 'auto' (520 €, 269,50 €), 'never' (16 753 €), 'always' (−22,53 €);
 // { sign: true } acrescenta "+" aos positivos. Negativos levam sempre "−".
 export function fmtMoney(n, opts) {
   if (!opts) return eurV1.format(Number(n) || 0)
@@ -57,7 +57,7 @@ export function fmtMoneyParts(n, { cents = 'auto' } = {}) {
   }
 }
 
-// eixos dos gráficos: 850 € · 1 mil € · 1,7 mil € · 250 mil € · 1 M € · 1,5 M €
+// eixos dos gráficos: 850 €, 1 mil €, 1,7 mil €, 250 mil €, 1 M €, 1,5 M €
 // (a partir do milhão "M €": nunca "1000 mil €")
 const dec1 = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1, useGrouping: 'always' })
 export function fmtMoneyCompact(n) {
@@ -70,7 +70,7 @@ export function fmtMoneyCompact(n) {
   return `${pre}${Math.round(abs)}${NB}€`
 }
 
-// deltas: "+9 %" · "−16 %" · "0 %" · "+6 501 %" (milhares separados, como o dinheiro)
+// deltas: "+9 %", "−16 %", "0 %", "+6 501 %" (milhares separados, como o dinheiro)
 const int0 = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 0, useGrouping: 'always' })
 export function fmtPct(n, { sign = true } = {}) {
   const v = Math.round(Number(n) || 0)
@@ -107,8 +107,8 @@ export const ymdParts = (ymd) => {
 }
 
 // formatador geral de dias; os nomeados abaixo cobrem os casos da spec.
-// weekday: 'abbr' (qua) · 'day' (quarta) · 'full' (quarta-feira) · null
-// month:   'abbr' (30 set) · 'long' (30 de setembro)
+// weekday: 'abbr' (qua), 'day' (quarta), 'full' (quarta-feira), null
+// month:   'abbr' (30 set), 'long' (30 de setembro)
 export function fmtDay(ymd, { weekday = 'day', month = 'abbr', year = false } = {}) {
   if (!ymd) return ''
   const [y, m, d] = parts(ymd)
@@ -122,14 +122,14 @@ export function fmtDay(ymd, { weekday = 'day', month = 'abbr', year = false } = 
 // "Quarta, 30 de setembro" — cabeçalhos de dia, facto do detalhe
 export const fmtDayLong = (ymd, { year = false } = {}) => cap(fmtDay(ymd, { weekday: 'day', month: 'long', year }))
 
-// "Quarta-feira · 30 de setembro" — kicker da Agenda (o CSS põe em caixa alta)
+// "Quarta-feira, 30 de setembro" — kicker da Agenda (o CSS põe em caixa alta)
 export const fmtKicker = (ymd) => {
   if (!ymd) return ''
   const [, m, d] = parts(ymd)
-  return `${cap(WEEKDAYS_FULL[weekdayOf(ymd)])} · ${d} de ${MONTHS_LONG[m - 1]}`
+  return `${cap(WEEKDAYS_FULL[weekdayOf(ymd)])}, ${d} de ${MONTHS_LONG[m - 1]}`
 }
 
-// "qua 30" (bloco de data) · { year: true } → "sáb, 17 out 2026" (valor dos campos de data)
+// "qua 30" (bloco de data), { year: true } → "sáb, 17 out 2026" (valor dos campos de data)
 export const fmtDayShort = (ymd, { year = false } = {}) => {
   if (!ymd) return ''
   if (year) return fmtDay(ymd, { weekday: 'abbr', month: 'abbr', year: true })
@@ -139,14 +139,14 @@ export const fmtDayShort = (ymd, { year = false } = {}) => {
 export const fmtDM = (ymd) => fmtDay(ymd, { weekday: null })                 // 24 ago
 export const fmtDMY = (ymd) => fmtDay(ymd, { weekday: null, year: true })    // 12 ago 2026
 
-// "setembro" · { year: true } → "julho de 2025"
+// "setembro", { year: true } → "julho de 2025"
 export const fmtMonth = (ymd, { year = false } = {}) => {
   if (!ymd) return ''
   const [y, m] = parts(ymd)
   return `${MONTHS_LONG[m - 1]}${year ? ` de ${y}` : ''}`
 }
 
-// Hoje · Amanhã · Ontem · Sábado (nos próximos 6 dias) · null
+// Hoje, Amanhã, Ontem, Sábado (nos próximos 6 dias), null
 export function relDay(ymd, today = todayYMD()) {
   const n = daysBetween(today, ymd)
   if (n === 0) return 'Hoje'
@@ -156,7 +156,7 @@ export function relDay(ymd, today = todayYMD()) {
   return null
 }
 
-// antiguidade: "há 19 dias" · "há 3 meses" · "há 1 ano e 3 meses"
+// antiguidade: "há 19 dias", "há 3 meses", "há 1 ano e 3 meses"
 export function ago(ymd, today = todayYMD()) {
   const n = daysBetween(ymd, today)
   if (n <= 0) return 'hoje'
